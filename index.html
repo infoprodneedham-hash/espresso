@@ -3,211 +3,295 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Developer Project Directory & Showcase</title>
-  <link rel="canonical" href="https://espressohub.app" />
+  <title>Solo Developer Directory | EspressoHub</title>
+  <link rel="canonical" href="https://espressohub.com" />
 
-  <!-- Favicon -->
+  <!-- Favicon (Preserved Lambda Icon) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%232dd4bf'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='central' fill='white' font-family='sans-serif' font-weight='800' font-size='38'%3E%CE%BB%3C/text%3E%3C/svg%3E">
-  <meta name="description" content="Thoughtfully crafted web tools and independent projects made with genuine care. Built to empower community members, foster collaboration, and share useful tech freely.">
+  <meta name="description" content="Solo Developer Directory — Thoughtfully crafted web tools, AI prompt studios, and independent projects built to empower community members and share useful tech freely.">
   <script src="https://cdn.counter.dev/script.js" data-id="da4b8fa3-0676-4ec8-a4ee-4f118e988fb1" data-utcoffset="11"></script>
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            brand: {
-              50: '#f0fdfa',
-              100: '#ccfbf1',
-              200: '#99f6e4',
-              500: '#14b8a6',
-              600: '#0d9488',
-              700: '#0f766e',
+            sage: {
+              50: '#f4f7f4',
+              100: '#e5ece6',
+              200: '#cbd8cd',
+              300: '#a7beac',
+              500: '#62806c',
+              600: '#4a6653',
+              700: '#395141',
+              800: '#2d3f34',
+              900: '#1f2b23',
+            },
+            brass: {
+              50: '#fbf8f1',
+              100: '#f4ecd8',
+              200: '#e7d5ad',
+              300: '#d7ba7d',
+              400: '#c79e52',
+              500: '#b68736',
+              600: '#986c2a',
+              700: '#7a5423',
+              800: '#634420',
+            },
+            parchment: {
+              50: '#fdfbf7',
+              100: '#f7f2e7',
+              200: '#ede4d1',
+              300: '#dfd0b4',
+              400: '#cbb58f',
             }
           },
           boxShadow: {
-            'card-hover': '0 16px 32px -8px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04)',
-            'subtle': '0 1px 3px 0 rgba(0, 0, 0, 0.03), 0 1px 2px -1px rgba(0, 0, 0, 0.03)',
+            'ornate': '0 12px 30px -10px rgba(45, 63, 52, 0.12), 0 0 0 1px rgba(182, 135, 54, 0.18)',
+            'ornate-hover': '0 20px 38px -10px rgba(45, 63, 52, 0.18), 0 0 0 1px rgba(182, 135, 54, 0.45)',
           }
         }
       }
     }
   </script>
+
   <style>
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f7f2e7; }
+    ::-webkit-scrollbar-thumb { background: #cbb58f; border-radius: 9999px; border: 2px solid #f7f2e7; }
+    ::-webkit-scrollbar-thumb:hover { background: #b68736; }
+
+    .botanical-bg {
+      background-color: #f4efe4;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(167, 190, 172, 0.35) 0px, transparent 48%),
+        radial-gradient(at 100% 0%, rgba(215, 186, 125, 0.28) 0px, transparent 42%),
+        radial-gradient(at 50% 100%, rgba(203, 216, 205, 0.42) 0px, transparent 52%);
     }
-    ::-webkit-scrollbar-track {
-      background: #f8fafc;
+
+    /* Ornate double-border frame effect */
+    .ornate-frame {
+      position: relative;
+      background: linear-gradient(145deg, #fdfbf7 0%, #f7f2e7 100%);
+      border: 1px solid #d7ba7d;
+      box-shadow: inset 0 0 0 4px #fdfbf7, inset 0 0 0 5px rgba(182, 135, 54, 0.28), 0 14px 34px -10px rgba(45, 63, 52, 0.12);
     }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
+
+    .ornate-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #b68736;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
+    .ornate-divider::before,
+    .ornate-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c79e52, transparent);
     }
-    .mesh-bg {
-      background-color: #fafbfc;
-      background-image: 
-        radial-gradient(at 0% 0%, rgba(204, 251, 241, 0.45) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(254, 240, 138, 0.3) 0px, transparent 40%),
-        radial-gradient(at 50% 100%, rgba(224, 231, 255, 0.4) 0px, transparent 50%);
-    }
+
     .contact-dev-btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
       padding: 6px 14px;
-      font-size: 13px;
-      font-weight: 500;
-      color: #ffffff;
-      background-color: #0f172a;
-      border: 1px solid #0f172a;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fdfbf7;
+      background: linear-gradient(180deg, #395141 0%, #2d3f34 100%);
+      border: 1px solid #b68736;
       border-radius: 9999px;
       text-decoration: none;
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: all 0.2s ease;
     }
     .contact-dev-btn:hover {
-      background-color: #ffffff;
-      color: #0f172a;
+      background: #fdfbf7;
+      color: #2d3f34;
+      box-shadow: 0 4px 12px rgba(45, 63, 52, 0.15);
     }
-    /* Featured App Card styling */
+
     .featured-app-card {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #fdfbf7 0%, #f7f2ea 60%, #f2eae0 100%);
-      border: 1.5px solid #d2ded5;
-      border-radius: 20px;
+      background: linear-gradient(135deg, #fdfbf7 0%, #f4ecd8 55%, #e5ece6 100%);
+      border: 1.5px solid #c79e52;
+      border-radius: 22px;
       padding: 32px 36px;
-      color: #2e3532;
-      box-shadow: 0 14px 34px -8px rgba(78, 93, 86, 0.1), 0 1px 3px rgba(0, 0, 0, 0.04);
-      margin-bottom: 28px;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: inset 0 0 0 4px rgba(253, 251, 247, 0.7), inset 0 0 0 5px rgba(182, 135, 54, 0.25), 0 18px 38px -12px rgba(45, 63, 52, 0.16);
+      margin-bottom: 32px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .featured-app-card:hover {
-      border-color: #8fa89b;
-      box-shadow: 0 20px 40px -10px rgba(62, 85, 75, 0.16), 0 0 20px rgba(188, 222, 206, 0.35);
+      box-shadow: inset 0 0 0 4px rgba(253, 251, 247, 0.8), inset 0 0 0 5px rgba(182, 135, 54, 0.4), 0 24px 44px -12px rgba(45, 63, 52, 0.22);
     }
-    .featured-glow-overlay {
+
+    .corner-flourish {
       position: absolute;
-      top: -80px;
-      right: -60px;
-      width: 340px;
-      height: 340px;
-      background: radial-gradient(circle, rgba(188, 226, 211, 0.5) 0%, rgba(220, 238, 230, 0.15) 50%, rgba(253, 251, 247, 0) 75%);
+      width: 18px;
+      height: 18px;
+      border-color: #b68736;
       pointer-events: none;
+      opacity: 0.75;
     }
-    .featured-card-content {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 36px;
+    .corner-tl { top: 10px; left: 10px; border-top: 2px solid; border-left: 2px solid; }
+    .corner-tr { top: 10px; right: 10px; border-top: 2px solid; border-right: 2px solid; }
+    .corner-bl { bottom: 10px; left: 10px; border-bottom: 2px solid; border-left: 2px solid; }
+    .corner-br { bottom: 10px; right: 10px; border-bottom: 2px solid; border-right: 2px solid; }
+
+    /* Slide-out Affiliate Drawer */
+    :root {
+      --drawer-width: 280px;
+      --transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .affiliate-drawer-wrap {
+      position: fixed;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: flex;
       align-items: center;
-      position: relative;
-      z-index: 1;
+      transition: var(--transition);
     }
-    @media (max-width: 860px) {
-      .featured-card-content {
-        grid-template-columns: 1fr;
-        gap: 22px;
-      }
-      .featured-app-card {
-        padding: 24px;
-      }
-      .featured-preview {
-        display: none;
-      }
+    .affiliate-drawer-wrap.collapsed {
+      transform: translateY(-50%) translateX(calc(-1 * var(--drawer-width)));
+    }
+    .affiliate-drawer {
+      width: var(--drawer-width);
+      background: #fdfbf7;
+      border: 1px solid #c79e52;
+      border-left: none;
+      border-radius: 0 14px 14px 0;
+      box-shadow: 0 12px 28px -6px rgba(45, 63, 52, 0.16);
+      padding: 20px 18px;
+      box-sizing: border-box;
+    }
+    .drawer-tab {
+      background: #fdfbf7;
+      border: 1px solid #c79e52;
+      border-left: none;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 7px;
+      cursor: pointer;
+      color: #7a5423;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 4px 0 12px -2px rgba(45, 63, 52, 0.08);
+      transition: all 0.2s;
+    }
+    .drawer-tab:hover {
+      background: #f4ecd8;
+      color: #2d3f34;
+    }
+    .drawer-tab svg {
+      transition: transform 0.3s ease;
+      width: 16px;
+      height: 16px;
+    }
+    .collapsed .drawer-tab svg {
+      transform: rotate(180deg);
     }
   </style>
 </head>
-<body class="mesh-bg min-h-screen font-sans text-slate-800 antialiased selection:bg-teal-100 selection:text-teal-900 pb-16">
+<body class="botanical-bg min-h-screen font-sans text-sage-900 antialiased selection:bg-brass-200 selection:text-sage-900 pb-16">
 
   <!-- Sticky Navigation Header -->
-  <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-8 py-3.5 transition-all">
-    <div class="max-w-6xl mx-auto flex items-center justify-between">
+  <header class="sticky top-0 z-30 bg-parchment-50/90 backdrop-blur-md border-b border-brass-300/70 px-4 sm:px-8 py-3.5 shadow-sm">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 to-emerald-500 flex items-center justify-center text-white shadow-sm font-bold text-lg">
+        <!-- Preserved Lambda Icon -->
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 to-emerald-500 border border-brass-300/80 flex items-center justify-center text-white shadow-sm font-bold text-lg">
           λ
         </div>
         <div>
-          <span class="font-bold text-slate-900 tracking-tight text-base sm:text-lg block leading-tight">Dev Directory</span>
-          <span class="text-xs text-slate-500 font-mono">Personal Project Showcase</span>
+          <span class="font-serif font-bold text-sage-900 tracking-wide text-lg sm:text-xl block leading-tight">Solo Developer Directory</span>
+          <span class="text-[11px] text-brass-700 font-mono uppercase tracking-wider">espressohub.com</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-xs font-semibold">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span id="headerOnlineCount">15 Apps Online</span>
+      <div class="flex items-center flex-wrap gap-2">
+        <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sage-100 border border-sage-200 text-sage-800 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-sage-600 animate-pulse"></span>
+          <span id="headerOnlineCount">8 Apps Online</span>
         </div>
-         <!-- Buy Me A Coffee (Stripe Checkout Integration) -->
-        <a href="https://buy.stripe.com/cNidR9b8o0vw1ppd6Pe3e01" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-slate-900 font-bold transition shadow-sm flex items-center gap-1.5 cursor-pointer">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/></svg>
+
+        <!-- Buy Me A Coffee (Preserved Stripe Checkout Integration) -->
+        <a href="https://buy.stripe.com/cNidR9b8o0vw1ppd6Pe3e01" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-brass-300 via-brass-400 to-brass-300 hover:from-brass-400 hover:to-brass-500 text-sage-900 border border-brass-600/40 text-xs font-bold transition shadow-sm flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/></svg>
           <span>Buy Me a Coffee</span>
         </a>
+
+        <!-- Contact The Dev (Preserved Link) -->
         <a href="https://support-lilac-omega.vercel.app/" target="_blank" rel="noopener noreferrer" class="contact-dev-btn">
           Contact The Dev
         </a>
-        <button id="copyShareBtn" onclick="shareShowcase()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">
+
+        <button id="copyShareBtn" onclick="shareShowcase()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-sage-700 bg-parchment-200 hover:bg-parchment-300 border border-brass-300/60 rounded-full transition-colors">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
-          <span class="hidden sm:inline">Share List</span>
+          <span class="hidden md:inline">Share</span>
         </button>
       </div>
     </div>
   </header>
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10">
-    <!-- Hero Intro Section -->
-    <section class="bg-white/90 border border-slate-200/80 rounded-3xl p-6 sm:p-10 shadow-sm relative overflow-hidden mb-10">
-      <div class="absolute -right-16 -top-16 w-64 h-64 bg-teal-100/60 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute right-10 -bottom-16 w-56 h-56 bg-amber-100/50 rounded-full blur-2xl pointer-events-none"></div>
 
-      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <!-- Ornate Hero Intro Section -->
+    <section class="ornate-frame rounded-3xl p-7 sm:p-11 mb-10 relative overflow-hidden">
+      <div class="corner-flourish corner-tl"></div>
+      <div class="corner-flourish corner-tr"></div>
+      <div class="corner-flourish corner-bl"></div>
+      <div class="corner-flourish corner-br"></div>
+
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
         <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold uppercase tracking-wider mb-4">
-            🚀 Personal Portfolio & Lab
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage-100 border border-sage-200 text-sage-800 text-[11px] font-bold uppercase tracking-widest mb-4">
+            ✦ Curated Web Atelier
           </div>
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
-          Crafted with code, coffee & curiosity.
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold text-sage-900 tracking-tight leading-[1.08]">
+            Crafted with code, calm & curiosity.
           </h1>
-          <p class="mt-3 text-slate-600 text-base sm:text-lg leading-relaxed">
-            Welcome to my curated index of web applications, experiments, tools, and multiplayer creations. Built for practical utility, offline speed, and community sharing.
+          <p class="mt-4 text-sage-700 text-sm sm:text-base leading-relaxed">
+            Welcome to the <strong>Solo Developer Directory</strong> — a refined collection of AI prompt studios, practical everyday utilities, outdoor companions, and classic browser entertainment built to be shared freely.
           </p>
 
-          <div class="flex flex-wrap items-center gap-2 mt-5">
-            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1">Core Tech:</span>
-            <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 text-slate-700 font-mono font-medium">React / Next</span>
-            <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 text-slate-700 font-mono font-medium">TypeScript</span>
-            <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 text-slate-700 font-mono font-medium">Tailwind CSS</span>
-            <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 text-slate-700 font-mono font-medium">IndexedDB</span>
-            <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 text-slate-700 font-mono font-medium">HTML5 Canvas</span>
-            <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 text-slate-700 font-mono font-medium">Vercel</span>
+          <div class="flex flex-wrap items-center gap-2 mt-6">
+            <span class="text-[11px] font-bold text-brass-700 uppercase tracking-widest mr-1">Crafted With:</span>
+            <span class="px-2.5 py-1 text-xs rounded-md bg-parchment-200/80 border border-brass-200 text-sage-800 font-mono">HTML / JS</span>
+            <span class="px-2.5 py-1 text-xs rounded-md bg-parchment-200/80 border border-brass-200 text-sage-800 font-mono">Tailwind CSS</span>
+            <span class="px-2.5 py-1 text-xs rounded-md bg-parchment-200/80 border border-brass-200 text-sage-800 font-mono">IndexedDB</span>
+            <span class="px-2.5 py-1 text-xs rounded-md bg-parchment-200/80 border border-brass-200 text-sage-800 font-mono">Canvas</span>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3 min-w-[240px]">
-          <div class="bg-slate-50/80 border border-slate-200/70 p-4 rounded-2xl">
-            <div class="text-2xl font-extrabold text-slate-900 font-mono" id="statTotalApps">15</div>
-            <div class="text-xs font-medium text-slate-500 mt-0.5">Live Web Projects</div>
+        <div class="grid grid-cols-2 gap-3 min-w-[235px]">
+          <div class="bg-parchment-50/90 border border-brass-300/70 p-4 rounded-2xl text-center">
+            <div class="text-3xl font-serif font-bold text-sage-900" id="statTotalApps">8</div>
+            <div class="text-[11px] font-semibold text-brass-700 uppercase tracking-wider mt-0.5">Curated Apps</div>
           </div>
-          <div class="bg-slate-50/80 border border-slate-200/70 p-4 rounded-2xl">
-            <div class="text-2xl font-extrabold text-teal-600 font-mono">100%</div>
-            <div class="text-xs font-medium text-slate-500 mt-0.5">Free & Accessible</div>
+          <div class="bg-parchment-50/90 border border-brass-300/70 p-4 rounded-2xl text-center">
+            <div class="text-3xl font-serif font-bold text-sage-700">100%</div>
+            <div class="text-[11px] font-semibold text-brass-700 uppercase tracking-wider mt-0.5">Free Access</div>
           </div>
-          <div class="bg-slate-50/80 border border-slate-200/70 p-4 rounded-2xl">
-            <div class="text-2xl font-extrabold text-slate-900 font-mono" id="statTotalCategories">4</div>
-            <div class="text-xs font-medium text-slate-500 mt-0.5">Core Categories</div>
+          <div class="bg-parchment-50/90 border border-brass-300/70 p-4 rounded-2xl text-center">
+            <div class="text-3xl font-serif font-bold text-sage-900" id="statTotalCategories">3</div>
+            <div class="text-[11px] font-semibold text-brass-700 uppercase tracking-wider mt-0.5">Collections</div>
           </div>
-          <div class="bg-slate-50/80 border border-slate-200/70 p-4 rounded-2xl">
-            <div class="text-2xl font-extrabold text-emerald-600 font-mono">Instant</div>
-            <div class="text-xs font-medium text-slate-500 mt-0.5">Browser Access</div>
+          <div class="bg-parchment-50/90 border border-brass-300/70 p-4 rounded-2xl text-center">
+            <div class="text-2xl font-serif font-bold text-brass-600 mt-1">Instant</div>
+            <div class="text-[11px] font-semibold text-brass-700 uppercase tracking-wider mt-1">In-Browser</div>
           </div>
         </div>
       </div>
@@ -215,93 +299,87 @@
 
     <!-- Featured App Banner: CharacterPromptGen -->
     <article class="featured-app-card">
-      <div class="featured-glow-overlay" aria-hidden="true"></div>
-      <div class="featured-card-content">
+      <div class="grid grid-cols-1 lg:grid-cols-[1.45fr_1fr] gap-8 items-center relative z-10">
         <div>
           <div class="flex flex-wrap gap-2 mb-4">
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#e4efe7] text-[#3b5f4c] border border-[#c2dbcb]">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
-              This Month's Special Launch
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sage-100 text-sage-800 border border-sage-300/70">
+              ✦ Spotlight Release
             </span>
-            <span class="inline-flex items-center text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#ede7dc] text-[#685e54] border border-[#dfd7ca]">
-              AI & Creative Writing
+            <span class="inline-flex items-center text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-brass-100 text-brass-800 border border-brass-300/70">
+              Prompt Studio
             </span>
           </div>
 
           <div class="flex items-center gap-4 mb-3.5">
-            <div class="w-14 h-14 bg-gradient-to-br from-[#7da592] to-[#4e7762] rounded-2xl flex items-center justify-center text-white shadow-md shrink-0">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                <path d="M12 7v6"></path>
-                <path d="M9 10h6"></path>
-              </svg>
+            <div class="w-14 h-14 bg-gradient-to-br from-sage-600 to-sage-800 border border-brass-300 rounded-2xl flex items-center justify-center text-parchment-50 shadow-md shrink-0 text-2xl">
+              🖋️
             </div>
             <div>
-              <h2 class="text-2xl font-extrabold text-[#1e2522] tracking-tight leading-tight">CharacterPromptGen</h2>
-              <span class="text-xs font-mono text-[#6d7b73]">characterpromptgen.app</span>
+              <h2 class="font-serif text-3xl font-bold text-sage-900 tracking-tight leading-tight">Character Prompt Gen</h2>
+              <span class="text-xs font-mono text-brass-700">characterpromptgen.app</span>
             </div>
           </div>
 
-          <p class="text-sm text-[#4f5854] leading-relaxed mb-5 max-w-xl">
-            Craft deep, multifaceted characters and rich fictional personas in seconds. Designed for authors, screenwriters, RPG game masters, and digital artists looking for evocative creative prompts and tailored backstory generation.
+          <p class="text-sm text-sage-700 leading-relaxed mb-5 max-w-xl">
+            Part of the EspressoHub creative prompt suite. Craft deep, multifaceted characters and rich fictional personas in seconds—tailored for authors, screenwriters, game masters, and digital artists.
           </p>
 
-          <div class="flex items-center gap-4">
-            <a href="https://characterpromptgen.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#466e5a] hover:bg-[#395c4a] text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-md transition-all hover:-translate-y-0.5">
+          <div class="flex items-center flex-wrap gap-4">
+            <a href="https://characterpromptgen.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-sage-700 hover:bg-sage-800 text-parchment-50 border border-brass-300/60 font-semibold text-sm px-5 py-2.5 rounded-xl shadow-md transition-all hover:-translate-y-0.5">
               <span>Launch App</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="7" y1="17" x2="17" y2="7"></line>
                 <polyline points="7 7 17 7 17 17"></polyline>
               </svg>
             </a>
-            <span class="text-xs font-medium text-[#857e74]">Curated on EspressoHub</span>
+            <span class="text-xs font-medium text-brass-700 italic">Featured on espressohub.com</span>
           </div>
         </div>
 
-        <div class="featured-preview flex flex-col gap-3">
-          <div class="bg-white border border-[#e1ded7] border-l-4 border-l-[#7da592] rounded-xl p-3.5 shadow-sm">
-            <span class="block text-[11px] font-bold text-[#4a725e] uppercase tracking-wider mb-1">Personality Archetype</span>
-            <p class="text-xs italic text-[#38423d] leading-relaxed">"A rogue archivist haunted by sentient parchment, bound to truth."</p>
+        <div class="hidden lg:flex flex-col gap-3">
+          <div class="bg-parchment-50/90 border border-brass-200 border-l-4 border-l-sage-600 rounded-xl p-4 shadow-sm">
+            <span class="block text-[10px] font-bold text-brass-700 uppercase tracking-widest mb-1">Personality Archetype</span>
+            <p class="font-serif text-base italic text-sage-800 leading-snug">"A rogue archivist haunted by sentient parchment, bound to truth."</p>
           </div>
-          <div class="bg-white border border-[#e1ded7] border-l-4 border-l-[#7da592] rounded-xl p-3.5 shadow-sm">
-            <span class="block text-[11px] font-bold text-[#4a725e] uppercase tracking-wider mb-1">Visual Descriptor</span>
-            <p class="text-xs italic text-[#38423d] leading-relaxed">"Eucalyptus-dyed linen, etched brass compass, quiet woodland traveler."</p>
+          <div class="bg-parchment-50/90 border border-brass-200 border-l-4 border-l-brass-500 rounded-xl p-4 shadow-sm">
+            <span class="block text-[10px] font-bold text-brass-700 uppercase tracking-widest mb-1">Visual Descriptor</span>
+            <p class="font-serif text-base italic text-sage-800 leading-snug">"Eucalyptus-dyed linen, etched brass compass, quiet woodland traveler."</p>
           </div>
         </div>
       </div>
     </article>
 
+    <!-- Ornate Section Divider -->
+    <div class="ornate-divider mb-7">
+      <span class="font-serif text-lg font-semibold tracking-wide text-sage-800 uppercase">The Directory</span>
+    </div>
+
     <!-- Filter & Search Controls -->
     <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-8">
-      <div class="flex items-center gap-1.5 overflow-x-auto pb-2 md:pb-0">
-        <button class="filter-tab active px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-slate-900 text-white transition-all whitespace-nowrap shadow-sm" data-category="all">
-          All Projects (<span id="count-all">0</span>)
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0">
+        <button class="filter-tab active px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-sage-800 text-parchment-50 border border-brass-400 transition-all whitespace-nowrap shadow-sm" data-category="all">
+          All Apps (<span id="count-all">0</span>)
         </button>
-        <button class="filter-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-slate-900 transition-all whitespace-nowrap" data-category="tools">
-          AI & Dev Tools (<span id="count-tools">0</span>)
+        <button class="filter-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-parchment-50 text-sage-700 border border-brass-200 hover:border-brass-400 hover:text-sage-900 transition-all whitespace-nowrap" data-category="prompts">
+          Prompt Suite (<span id="count-prompts">0</span>)
         </button>
-        <button class="filter-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-slate-900 transition-all whitespace-nowrap" data-category="productivity">
-          Productivity & Business (<span id="count-productivity">0</span>)
+        <button class="filter-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-parchment-50 text-sage-700 border border-brass-200 hover:border-brass-400 hover:text-sage-900 transition-all whitespace-nowrap" data-category="utilities">
+          Utilities & Lifestyle (<span id="count-utilities">0</span>)
         </button>
-        <button class="filter-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-slate-900 transition-all whitespace-nowrap" data-category="entertainment">
-          Games & Entertainment (<span id="count-entertainment">0</span>)
-        </button>
-        <button class="filter-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-slate-900 transition-all whitespace-nowrap" data-category="social">
-          Social & Real-time (<span id="count-social">0</span>)
+        <button class="filter-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-parchment-50 text-sage-700 border border-brass-200 hover:border-brass-400 hover:text-sage-900 transition-all whitespace-nowrap" data-category="arcade">
+          Arcade (<span id="count-arcade">0</span>)
         </button>
       </div>
 
       <div class="relative w-full md:w-72">
-        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-4 h-4 text-brass-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
         </svg>
         <input 
           id="searchInput" 
           type="text" 
-          placeholder="Filter by name, tag, or domain..." 
-          class="w-full pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-full text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all shadow-sm"
+          placeholder="Search directory..." 
+          class="w-full pl-10 pr-4 py-2 bg-parchment-50 border border-brass-300 rounded-full text-sm text-sage-900 placeholder-sage-500/70 focus:outline-none focus:ring-2 focus:ring-brass-300/50 focus:border-brass-500 transition-all shadow-sm"
         >
       </div>
     </div>
@@ -309,63 +387,63 @@
     <!-- Dynamic Project Grid -->
     <div id="projectGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
-    <!-- Empty search state -->
-    <div id="emptyState" class="hidden py-16 text-center">
-      <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl font-mono">
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden py-16 text-center ornate-frame rounded-2xl">
+      <div class="w-16 h-16 bg-parchment-200 text-brass-700 border border-brass-300 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl font-serif">
         ∅
       </div>
-      <h3 class="text-base font-bold text-slate-800">No matching applications found</h3>
-      <p class="text-sm text-slate-500 mt-1 max-w-sm mx-auto">Try clearing your search query or selecting "All Projects" to view everything in the directory.</p>
-      <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-slate-900 text-white text-xs font-semibold rounded-lg hover:bg-slate-800 transition">
+      <h3 class="font-serif text-2xl font-bold text-sage-900">No matching applications</h3>
+      <p class="text-sm text-sage-600 mt-1 max-w-sm mx-auto">Clear your search or return to "All Apps" to view the complete directory.</p>
+      <button onclick="resetFilters()" class="mt-4 px-5 py-2 bg-sage-800 text-parchment-50 border border-brass-400 text-xs font-semibold rounded-full hover:bg-sage-700 transition">
         Reset Filters
       </button>
     </div>
   </main>
 
-  <!-- Side Drawer Modal -->
+  <!-- Project Details Side Drawer -->
   <div id="projectDrawer" class="fixed inset-0 z-50 hidden transition-opacity">
-    <div class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity" onclick="closeDrawer()"></div>
-    <div class="fixed inset-y-0 right-0 max-w-md w-full bg-white shadow-2xl p-6 sm:p-8 flex flex-col justify-between overflow-y-auto z-10">
+    <div class="fixed inset-0 bg-sage-900/45 backdrop-blur-sm" onclick="closeDrawer()"></div>
+    <div class="fixed inset-y-0 right-0 max-w-md w-full bg-parchment-50 border-l-2 border-brass-400 shadow-2xl p-6 sm:p-8 flex flex-col justify-between overflow-y-auto z-10">
       <div>
-        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-          <span id="drawerCategory" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-teal-50 text-teal-800 border border-teal-100">Category</span>
-          <button onclick="closeDrawer()" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition">
+        <div class="flex items-center justify-between pb-4 border-b border-brass-200">
+          <span id="drawerCategory" class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider rounded-full bg-sage-100 text-sage-800 border border-sage-200">Category</span>
+          <button onclick="closeDrawer()" class="p-1.5 text-sage-500 hover:text-sage-900 rounded-lg hover:bg-parchment-200 transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
 
         <div class="mt-6 flex items-center gap-4">
-          <div id="drawerIcon" class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shadow-sm">
+          <div id="drawerIcon" class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl border shadow-sm">
             ✨
           </div>
           <div>
-            <h2 id="drawerTitle" class="text-xl font-bold text-slate-900">Project Title</h2>
-            <p id="drawerDomain" class="text-xs font-mono text-teal-600 font-semibold mt-0.5">domain.com</p>
+            <h2 id="drawerTitle" class="font-serif text-2xl font-bold text-sage-900">Project Title</h2>
+            <p id="drawerDomain" class="text-xs font-mono text-brass-700 font-semibold mt-0.5">domain.com</p>
           </div>
         </div>
 
         <div class="mt-6">
-          <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">About This App</h4>
-          <p id="drawerDesc" class="mt-2 text-slate-600 text-sm leading-relaxed">Detailed description will appear here.</p>
+          <h4 class="text-[11px] font-bold text-brass-700 uppercase tracking-widest">About This App</h4>
+          <p id="drawerDesc" class="mt-2 text-sage-700 text-sm leading-relaxed"></p>
         </div>
 
         <div class="mt-6">
-          <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Key Highlights</h4>
-          <ul id="drawerHighlights" class="mt-2 space-y-2 text-sm text-slate-600"></ul>
+          <h4 class="text-[11px] font-bold text-brass-700 uppercase tracking-widest">Key Highlights</h4>
+          <ul id="drawerHighlights" class="mt-2 space-y-2 text-sm text-sage-700"></ul>
         </div>
 
         <div class="mt-6">
-          <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Technologies Used</h4>
+          <h4 class="text-[11px] font-bold text-brass-700 uppercase tracking-widest mb-2">Tags</h4>
           <div id="drawerTags" class="flex flex-wrap gap-1.5"></div>
         </div>
       </div>
 
-      <div class="mt-8 pt-4 border-t border-slate-100 flex flex-col gap-2">
-        <a id="drawerLaunchBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+      <div class="mt-8 pt-4 border-t border-brass-200 flex flex-col gap-2">
+        <a id="drawerLaunchBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-sage-800 hover:bg-sage-900 text-parchment-50 border border-brass-400/70 font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition">
           <span>Launch Application</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
         </a>
-        <button id="drawerCopyBtn" onclick="copyCurrentProjectUrl()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs flex items-center justify-center gap-2 transition">
+        <button onclick="copyCurrentProjectUrl()" class="w-full py-2.5 px-4 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-sage-800 font-medium text-xs flex items-center justify-center gap-2 transition">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
           <span>Copy URL to Clipboard</span>
         </button>
@@ -374,419 +452,196 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 pointer-events-none">
-    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-sage-900 text-parchment-50 border border-brass-400 text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 pointer-events-none">
+    <svg class="w-4 h-4 text-brass-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
     <span id="toastMessage">Link copied to clipboard!</span>
   </div>
 
-  <!-- Clean Minimal Footer -->
-  <footer class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 text-center text-xs text-slate-400 border-t border-slate-200/80 mt-16">
-    <p>Crafted for productivity and exploration &bull; 2026 &bull; <a href="mailto:info.biz.developer@gmail.com" class="hover:text-slate-600 transition-colors">info.biz.developer@gmail.com</a></p>
+  <!-- Slide-Out Recommended Tools Drawer -->
+  <aside class="affiliate-drawer-wrap collapsed" id="affiliateDrawer" aria-label="Featured Tools">
+    <div class="affiliate-drawer">
+      <div class="flex justify-between items-center mb-3.5">
+        <p class="text-[11px] font-bold uppercase tracking-widest text-brass-700 m-0">Recommended Tools</p>
+        <button class="text-sage-500 hover:text-sage-900 text-lg leading-none px-1" id="dismissBtn" aria-label="Dismiss drawer">&times;</button>
+      </div>
+      <div class="flex flex-col gap-2.5">
+        <a href="https://webtemplate.app" target="_blank" rel="noopener sponsored" class="block p-3 bg-parchment-100 border border-brass-200 hover:border-brass-500 rounded-lg transition-all">
+          <strong class="block text-xs font-bold text-sage-900 mb-0.5">WebSiteTemplates</strong>
+          <span class="block text-[11px] text-sage-600 leading-snug">Inexpensive modern static web layouts.</span>
+        </a>
+        <a href="https://masterpromptengine.app" target="_blank" rel="noopener sponsored" class="block p-3 bg-parchment-100 border border-brass-200 hover:border-brass-500 rounded-lg transition-all">
+          <strong class="block text-xs font-bold text-sage-900 mb-0.5">MasterPromptEngine</strong>
+          <span class="block text-[11px] text-sage-600 leading-snug">Craft, test, and optimize AI prompts freely.</span>
+        </a>
+      </div>
+    </div>
+    <button class="drawer-tab" id="drawerTab" aria-label="Toggle drawer" title="Recommended Tools">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+  </aside>
+
+  <!-- Minimal Ornate Footer -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 text-center text-xs text-sage-600 border-t border-brass-300/60 mt-16">
+    <p class="font-serif text-base text-sage-800 mb-1">Solo Developer Directory &bull; espressohub.com</p>
+    <p>Crafted with care &bull; 2026 &bull; <a href="mailto:info.biz.developer@gmail.com" class="text-brass-700 hover:text-sage-900 underline decoration-brass-300 underline-offset-2 transition-colors">info.biz.developer@gmail.com</a></p>
   </footer>
 
   <script>
     const projects = [
       {
-        id: "aurabudget",
-        title: "AuraBudget",
-        rawUrl: "mybudgettrack.app",
-        url: "https://mybudgettrack.app",
-        category: "productivity",
-        categoryLabel: "Productivity & Business",
-        icon: "💰",
-        bgLight: "bg-amber-50 text-amber-600 border-amber-100",
-        badgeColor: "bg-amber-50 text-amber-700 border-amber-200",
-        shortDesc: "Fast recurring cashflow and expense hub featuring a 40-day projection timeline.",
-        fullDesc: "A zero-tracking financial planner utilizing client-side IndexedDB persistence. Models bills, recurring wages, and urgent expense deadlines over a 40-day forecasting horizon.",
-        highlights: [
-          "Interactive 40-day projection timeline chart",
-          "Zero tracking with 100% offline-ready IndexedDB storage",
-          "Dynamic expense and income recurring cadence manager"
-        ],
-        tags: ["Finance", "Cashflow", "IndexedDB", "Productivity"]
-      },
-      {
-        id: "designflowplanner",
-        title: "Design Flow Planner",
-        rawUrl: "designproflow.app",
-        url: "https://designproflow.app",
-        category: "productivity",
-        categoryLabel: "Productivity & Business",
-        icon: "📐",
-        bgLight: "bg-sky-50 text-sky-600 border-sky-100",
-        badgeColor: "bg-sky-50 text-sky-700 border-sky-200",
-        shortDesc: "Digital product ideation suite with sprint calendars and competitor gap matrices.",
-        fullDesc: "An all-in-one planning workbench for software designers and indie builders. Houses milestone pipelines, gap analysis matrices, feature boards, and sprint schedules.",
-        highlights: [
-          "Visual milestone pipeline with drag-and-drop stages",
-          "Market competitor gap matrix and differentiation mapping",
-          "Sprint timeline and design asset organizing canvas"
-        ],
-        tags: ["ProductDesign", "Roadmap", "Productivity", "Planning"]
-      },
-      {
-        id: "omniplanpro",
-        title: "OmniPlan Pro",
-        rawUrl: "projectpal.app",
-        url: "https://projectpal.app/",
-        category: "productivity",
-        categoryLabel: "Productivity & Business",
-        icon: "🗂️",
-        bgLight: "bg-emerald-50 text-emerald-600 border-emerald-100",
-        badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
-        shortDesc: "Offline-first project hierarchy suite with hour rollups, portable ZIPs, and JSON backups.",
-        fullDesc: "A structured project suite managing an 8-project / 5-stage / 6-task workflow hierarchy. Features automatic hour rollups, instant JSON snapshots, and portable client-side exports.",
-        highlights: [
-          "Rigid 8-project, 5-stage, 6-task operational hierarchy",
-          "Automated billable hour rollups across milestone stages",
-          "Portable ZIP and JSON snapshot imports and exports"
-        ],
-        tags: ["ProjectManagement", "OfflineFirst", "IndexedDB", "Productivity"]
-      },
-      {
         id: "conceptpromptgen",
         title: "Concept Prompt Gen",
         rawUrl: "conceptpromptgen.app",
         url: "https://conceptpromptgen.app",
-        category: "tools",
-        categoryLabel: "AI & Dev Tools",
+        category: "prompts",
+        categoryLabel: "Prompt Suite",
         icon: "🧠",
-        bgLight: "bg-purple-50 text-purple-600 border-purple-100",
-        badgeColor: "bg-purple-50 text-purple-700 border-purple-200",
+        bgLight: "bg-sage-100 text-sage-700 border-sage-300/70",
+        badgeColor: "bg-brass-100 text-brass-800 border-brass-300/70",
         shortDesc: "AI prompt engineering and creative synthesis generator for design, copy, and AI models.",
-        fullDesc: "An intuitive generator designed to craft rich, context-aware prompts for large language models, generative image engines, and creative workflows. Features parametric adjustments and structured template recipes.",
+        fullDesc: "An intuitive generator designed to craft rich, context-aware prompts for large language models, generative image engines, and creative workflows.",
         highlights: [
           "Rapid prompt scaffolding for LLMs and creative writing",
           "One-click variation toggles and style anchors",
-          "Export-ready format for direct chat completion pasting"
+          "Export-ready format for direct pasting"
         ],
-        tags: ["AI Tools", "Prompt Engineering", "LLM", "Generator"]
+        tags: ["AI Tools", "Prompts", "Concepts"]
       },
       {
-        id: "cmdgen",
-        title: "Command Generator",
-        rawUrl: "cmdgen.app",
-        url: "https://cmdgen.app",
-        category: "tools",
-        categoryLabel: "AI & Dev Tools",
-        icon: "⌨️",
-        bgLight: "bg-cyan-50 text-cyan-600 border-cyan-100",
-        badgeColor: "bg-cyan-50 text-cyan-700 border-cyan-200",
-        shortDesc: "Developer CLI command generator and syntax helper for Docker, Git, FFmpeg, and Linux.",
-        fullDesc: "Eliminates man-page memorization by letting developers visually select CLI flags, parameters, and targets to output verified, production-ready shell commands in seconds.",
+        id: "architectpromptgen",
+        title: "Architect Prompt Gen",
+        rawUrl: "architectpromptgen.app",
+        url: "https://architectpromptgen.app",
+        category: "prompts",
+        categoryLabel: "Prompt Suite",
+        icon: "🏛️",
+        bgLight: "bg-parchment-200 text-brass-700 border-brass-300/80",
+        badgeColor: "bg-brass-100 text-brass-800 border-brass-300/70",
+        shortDesc: "Architectural visualization prompt builder for interiors, facades, materials, and lighting.",
+        fullDesc: "Structured prompt studio tailored for generating photorealistic architectural renders, floor concepts, material palettes, and daylight studies.",
         highlights: [
-          "Interactive flag configurators for Git, Docker, and FFmpeg",
-          "Instant shell clipboard copying with safety flags",
-          "Zero-dependency fast client-side execution"
+          "Material, era, and structural style selectors",
+          "Lighting and camera lens composition helpers",
+          "Clean copy-ready outputs for AI image engines"
         ],
-        tags: ["Developer Tool", "CLI Utility", "Bash / Shell", "Productivity"]
+        tags: ["Architecture", "AI Prompts", "Design"]
       },
       {
-        id: "supportcontrolpanel",
-        title: "Support Control Panel",
-        rawUrl: "supportcontrolpanel.com",
-        url: "https://supportcontrolpanel.com",
-        category: "productivity",
-        categoryLabel: "Productivity & Business",
-        icon: "🛡️",
-        bgLight: "bg-blue-50 text-blue-600 border-blue-100",
-        badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
-        shortDesc: "Operations dashboard and support management center for triage, tickets, and escalation logs.",
-        fullDesc: "A clean dashboard designed for customer success and operational teams to monitor active incidents, coordinate support escalations, and manage SLA response timers efficiently.",
+        id: "scenerypromptgen",
+        title: "Scenery Prompt Gen",
+        rawUrl: "scenerypromptgen.app",
+        url: "https://scenerypromptgen.app",
+        category: "prompts",
+        categoryLabel: "Prompt Suite",
+        icon: "🌿",
+        bgLight: "bg-sage-100 text-sage-700 border-sage-300/70",
+        badgeColor: "bg-brass-100 text-brass-800 border-brass-300/70",
+        shortDesc: "Atmospheric landscape, environment, and world-building prompt generator.",
+        fullDesc: "Build vivid environments—from misty eucalyptus valleys to neon alleyways—with structured biome, weather, and mood descriptors.",
         highlights: [
-          "Ticket status matrix & urgency color indicators",
-          "Quick triage workflows and canned response dispatch",
-          "Team collaboration view with status tracking"
+          "Curated biomes, seasons, and atmospheric presets",
+          "Depth, foreground, and perspective cues",
+          "Ideal for illustrators and storytellers"
         ],
-        tags: ["Operations", "SaaS Dashboard", "Management", "Support Desk"]
+        tags: ["Scenery", "Worldbuilding", "AI Prompts"]
       },
       {
-        id: "soletraderadmin",
-        title: "Sole Trader Admin",
-        rawUrl: "soletraderadmin.app",
-        url: "https://soletraderadmin.app",
-        category: "productivity",
-        categoryLabel: "Productivity & Business",
-        icon: "💼",
-        bgLight: "bg-emerald-50 text-emerald-600 border-emerald-100",
-        badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
-        shortDesc: "Invoicing, scheduling, client records, and bookkeeping helper tailored for freelancers.",
-        fullDesc: "A lightweight, no-nonsense administration workspace built specifically for independent contractors, freelancers, and sole traders. Handles invoice creation, expense logs, and work scheduling without bloated enterprise accounting complexity.",
+        id: "characterpromptgen",
+        title: "Character Prompt Gen",
+        rawUrl: "characterpromptgen.app",
+        url: "https://characterpromptgen.app",
+        category: "prompts",
+        categoryLabel: "Prompt Suite",
+        icon: "🖋️",
+        bgLight: "bg-parchment-200 text-brass-700 border-brass-300/80",
+        badgeColor: "bg-brass-100 text-brass-800 border-brass-300/70",
+        shortDesc: "Craft deep, multifaceted characters, backstories, and visual personas in seconds.",
+        fullDesc: "Designed for authors, screenwriters, RPG game masters, and digital artists looking for evocative character archetypes and visual descriptors.",
         highlights: [
-          "Clean PDF-ready invoice calculations and tax summaries",
-          "Client schedule timeline and booking organizer",
-          "Local storage fallback with data backup/export"
+          "Personality archetypes and backstory hooks",
+          "Clothing, prop, and visual portrait descriptors",
+          "Fast browser-based prompt assembly"
         ],
-        tags: ["Finance", "Freelance", "Invoicing", "Small Business"]
+        tags: ["Characters", "Creative Writing", "AI Prompts"]
+      },
+      {
+        id: "translator",
+        title: "Universal Translator",
+        rawUrl: "translateforme.app",
+        url: "https://translateforme.app",
+        category: "utilities",
+        categoryLabel: "Utilities & Lifestyle",
+        icon: "🌐",
+        bgLight: "bg-sage-100 text-sage-700 border-sage-300/70",
+        badgeColor: "bg-sage-100 text-sage-800 border-sage-300/70",
+        shortDesc: "Streamlined multi-language translation and localization dashboard.",
+        fullDesc: "A fast, distraction-free translation interface built to convert text across languages seamlessly, featuring convenient one-click copy and clean responsive UI.",
+        highlights: [
+          "Multi-language text translation interface",
+          "Instant copy-to-clipboard workflow",
+          "Responsive edge-powered typography"
+        ],
+        tags: ["Translation", "Utility", "Languages"]
       },
       {
         id: "retrospacearcade",
         title: "Retro Space Arcade",
         rawUrl: "retrospacearcade.com",
         url: "https://retrospacearcade.com",
-        category: "entertainment",
-        categoryLabel: "Games & Entertainment",
+        category: "arcade",
+        categoryLabel: "Arcade",
         icon: "👾",
-        bgLight: "bg-rose-50 text-rose-600 border-rose-100",
-        badgeColor: "bg-rose-50 text-rose-700 border-rose-200",
+        bgLight: "bg-parchment-200 text-brass-700 border-brass-300/80",
+        badgeColor: "bg-parchment-200 text-sage-900 border-brass-400/70",
         shortDesc: "Classic browser-based arcade shoot-em-up with retro pixel visuals and chiptune sound.",
-        fullDesc: "An homage to classic 80s arcade space shooters. Built with HTML5 Canvas, high-performance particle engines, responsive keyboard and touch controls, and dynamic difficulty scaling.",
+        fullDesc: "An homage to classic 80s arcade space shooters. Built with HTML5 Canvas, responsive keyboard and touch controls, and dynamic difficulty scaling.",
         highlights: [
-          "Fluid 60 FPS HTML5 Canvas space battle rendering",
-          "Synth wave/chiptune sound design via Web Audio API",
-          "Mobile-friendly touch joypad controls included"
+          "Fluid 60 FPS HTML5 Canvas rendering",
+          "Chiptune sound design via Web Audio API",
+          "Mobile-friendly touch joypad controls"
         ],
-        tags: ["Game", "HTML5 Canvas", "Retro Gaming", "Web Audio"]
+        tags: ["Game", "HTML5 Canvas", "Retro"]
       },
       {
-        id: "carrymethroughdarkcountry",
-        title: "Carry Me Through Dark Country",
-        rawUrl: "carrymethroughdarkcountry.com",
-        url: "https://carrymethroughdarkcountry.com",
-        category: "entertainment",
-        categoryLabel: "Games & Entertainment",
-        icon: "📖",
-        bgLight: "bg-stone-100 text-stone-700 border-stone-200",
-        badgeColor: "bg-stone-100 text-stone-800 border-stone-300",
-        shortDesc: "Immersive book and author showcase landing experience with atmospheric visual design.",
-        fullDesc: "A dedicated digital experience presenting the literary work 'Carry Me Through Dark Country'. Features chapter previews, atmosphere-building typographic presentation, character lore, and direct reader acquisition links.",
-        highlights: [
-          "Rich typographic editorial layout and dark-country aesthetic",
-          "Interactive reading excerpts and thematic audio preview",
-          "Responsive book order and reader review portal"
-        ],
-        tags: ["Landing Page", "Literature", "Showcase", "Typography"]
-      },
-      {
-        id: "groupchat",
-        title: "Real-Time Group Chat",
-        rawUrl: "partylinegroup.app",
-        url: "https://partylinegroup.app",
-        category: "social",
-        categoryLabel: "Social & Real-time",
-        icon: "💬",
-        bgLight: "bg-indigo-50 text-indigo-600 border-indigo-100",
-        badgeColor: "bg-indigo-50 text-indigo-700 border-indigo-200",
-        shortDesc: "Instant live multi-user chat room powered by real-time WebSockets and modern messaging UI.",
-        fullDesc: "A minimal, lightning-fast group messaging application. Allows friends to create temporary or persistent rooms, exchange messages with zero latency, and share media without heavy account signups.",
-        highlights: [
-          "Sub-millisecond real-time message broadcasting",
-          "Active participant presence indicators and room codes",
-          "Lightweight clean interface with auto-scrolling threads"
-        ],
-        tags: ["WebSockets", "Real-Time", "Vercel", "Chat", "Social"]
-      },
-      {
-        id: "moviesbay",
-        title: "Movie Explorer X Gen Database",
-        rawUrl: "50yearmoviedb.app",
-        url: "https://50yearmoviedb.app",
-        category: "entertainment",
-        categoryLabel: "Games & Entertainment",
-        icon: "🎬",
-        bgLight: "bg-red-50 text-red-600 border-red-100",
-        badgeColor: "bg-red-50 text-red-700 border-red-200",
-        shortDesc: "Cinematic discovery catalog with ratings, trailers, cast lists, and watch recommendations.",
-        fullDesc: "A sleek movie encyclopedia providing cinema lovers with instantaneous search, trending title carousels, genre filtering, and trailer integrations using open cinema APIs.",
-        highlights: [
-          "Real-time search across thousands of cinematic titles",
-          "Cast, crew, poster art, and ratings breakdowns",
-          "Curated trending and top-rated discovery lists"
-        ],
-        tags: ["React", "Movie API", "Media", "Vercel", "Entertainment"]
-      },
-      {
-        id: "multiplayertawny",
-        title: "Multiplayer Arena Checkers",
-        rawUrl: "2playcheckers.app",
-        url: "https://2playcheckers.app/",
-        category: "social",
-        categoryLabel: "Social & Real-time",
-        icon: "🎮",
-        bgLight: "bg-emerald-50 text-emerald-600 border-emerald-100",
-        badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
-        shortDesc: "Interactive multiplayer web game with live player syncing and shared session mechanics.",
-        fullDesc: "A multiplayer interactive web game prototype featuring real-time socket synchronization. Jump into a shared canvas world where connected peers interact, compete, and communicate synchronously.",
-        highlights: [
-          "Live peer position synchronization and low-latency state handling",
-          "Instanced room joining via shared URL invites",
-          "Cross-platform desktop and mobile browser compatibility"
-        ],
-        tags: ["Multiplayer", "Sockets", "Gaming", "Real-time", "Vercel"]
-      },
-      {
-        id: "codeacademy",
-        title: "Code Academy",
-        rawUrl: "codeacademy.app",
-        url: "https://codeacademy.app/",
-        category: "tools",
-        categoryLabel: "AI & Dev Tools",
-        icon: "🎓",
-        bgLight: "bg-amber-50 text-amber-600 border-amber-100",
-        badgeColor: "bg-amber-50 text-amber-700 border-amber-200",
-        shortDesc: "Interactive programming tutorials, cheat sheets, and hands-on coding challenges.",
-        fullDesc: "An accessible learning hub tailored for developers and learners. Features step-by-step guides, language fundamentals, and bite-sized interactive challenges to accelerate full-stack mastery.",
-        highlights: [
-          "Curated coding roadmaps and language syntax references",
-          "Interactive exercises with real-time feedback",
-          "Practical developer cheat sheets and tips"
-        ],
-        tags: ["Learning", "Coding", "Developer Tool", "Education"]
-      },
-     {
         id: "wanderersmate",
         title: "Wanderer's Mate",
         rawUrl: "wanderersmate.app",
         url: "https://wanderersmate.app/",
-        category: "productivity",
-        categoryLabel: "Productivity & Outdoor",
+        category: "utilities",
+        categoryLabel: "Utilities & Lifestyle",
         icon: "🧭",
-        bgLight: "bg-emerald-50 text-emerald-600 border-emerald-100",
-        badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
+        bgLight: "bg-sage-100 text-sage-700 border-sage-300/70",
+        badgeColor: "bg-sage-100 text-sage-800 border-sage-300/70",
         shortDesc: "Offline-capable outdoor companion, bushcraft reference, and gear checklist toolkit.",
-        fullDesc: "A rugged, distraction-free outdoor utility designed for hikers, campers, and bushcraft enthusiasts. Offers offline survival guides, pack weight calculators, and field checklists built for remote expeditions.",
+        fullDesc: "A rugged, distraction-free outdoor utility designed for hikers, campers, and bushcraft enthusiasts with offline survival guides and field checklists.",
         highlights: [
-          "100% offline-ready reference guides and survival tips",
+          "100% offline-ready reference guides",
           "Customizable packing lists and weight rollups",
-          "Minimalist, low-battery dark/light high-contrast UI"
+          "High-contrast field-friendly interface"
         ],
-        tags: ["Bushcraft", "Outdoors", "Checklists", "OfflineFirst"]
+        tags: ["Outdoors", "Checklists", "OfflineFirst"]
       },
       {
         id: "30minutechef",
         title: "30-Minute Chef",
         rawUrl: "30minutechef.app",
         url: "https://30minutechef.app/",
-        category: "productivity",
-        categoryLabel: "Productivity & Business",
+        category: "utilities",
+        categoryLabel: "Utilities & Lifestyle",
         icon: "🍳",
-        bgLight: "bg-orange-50 text-orange-600 border-orange-100",
-        badgeColor: "bg-orange-50 text-orange-700 border-orange-200",
+        bgLight: "bg-parchment-200 text-brass-700 border-brass-300/80",
+        badgeColor: "bg-sage-100 text-sage-800 border-sage-300/70",
         shortDesc: "Fast, nutritious meal planner and pantry recipe finder designed for busy schedules.",
-        fullDesc: "A streamlined culinary utility focused on speed and simplicity. Discover balanced 30-minute recipes, generate organized ingredient shopping lists, and optimize weeknight meal prep effortlessly.",
+        fullDesc: "A streamlined culinary utility focused on speed and simplicity. Discover balanced 30-minute recipes and generate organized shopping lists effortlessly.",
         highlights: [
-          "Time-capped recipes with step-by-step prep timers",
-          "Pantry ingredient filter to reduce food waste",
-          "Lightweight, mobile-ready kitchen view"
+          "Time-capped recipes with prep timers",
+          "Pantry ingredient filter to reduce waste",
+          "Mobile-ready kitchen view"
         ],
-        tags: ["Meal Planner", "Cooking", "Productivity", "Vercel"]
-      },
-      
-  {
-    id: "gamer-portal",
-    title: "Gamer Portal",
-    rawUrl: "gamerzone.app",
-    url: "http://gamerzone.app",
-    category: "gaming",
-    categoryLabel: "Gaming & Community",
-    icon: "🎮",
-    bgLight: "bg-indigo-50 text-indigo-600 border-indigo-100",
-    badgeColor: "bg-indigo-50 text-indigo-700 border-indigo-200",
-    shortDesc: "Enthusiast gamer dashboard, game guides, and resource center.",
-    fullDesc: "A dedicated gaming hub designed to aggregate player dossiers, milestone stats, and community resource links into a responsive, accessible dashboard.",
-    highlights: [
-      "Custom gaming dashboard and resource aggregator",
-      "Low-latency Cloudflare Worker edge deployment",
-      "Mobile-friendly player directory and reference UI"
-    ],
-    tags: ["Gaming", "Cloudflare Workers", "JavaScript", "Dashboard"]
-  },
-  {
-    id: "code-python",
-    title: "Python Code Lab",
-    rawUrl: "pythonpractice.app",
-    url: "http://pythonpractice.app",
-    category: "tools",
-    categoryLabel: "AI & Dev Tools",
-    icon: "🐍",
-    bgLight: "bg-amber-50 text-amber-600 border-amber-100",
-    badgeColor: "bg-amber-50 text-amber-700 border-amber-200",
-    shortDesc: "Interactive Python code testbed and snippet reference playground.",
-    fullDesc: "A lightweight coding scratchpad tailored for testing syntax logic, referencing core Python patterns, and experimenting with bite-sized scripts right in the browser.",
-    highlights: [
-      "Instant in-browser code editor and logic scratchpad",
-      "Curated snippet collection and syntax reference",
-      "Lightweight, zero-install developer sandbox"
-    ],
-    tags: ["Python", "Code Playground", "Developer Tools", "JavaScript"]
-  },
-  {
-    id: "social-media-planner",
-    title: "Social Media Planner",
-    rawUrl: "socialcampaign.app",
-    url: "https://socialcampaign.app",
-    category: "productivity",
-    categoryLabel: "Productivity & Ops",
-    icon: "📅",
-    bgLight: "bg-blue-50 text-blue-600 border-blue-100",
-    badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
-    shortDesc: "Cross-platform campaign calendar and content scheduling manager.",
-    fullDesc: "Designed for sole traders and creators to plan, organize, and track marketing campaigns and scheduled social posts across multiple channels without messy spreadsheets.",
-    highlights: [
-      "Visual content calendar and post timeline views",
-      "Multi-channel campaign organization tools",
-      "Streamlined workflow tailored for independent operators"
-    ],
-    tags: ["Productivity", "Marketing", "Content Strategy", "Cloudflare"]
-  },
-  {
-    id: "quiz-fun",
-    title: "Quiz Fun",
-    rawUrl: "quizfizz.app",
-    url: "http://quizfizz.app",
-    category: "games",
-    categoryLabel: "Interactive & Games",
-    icon: "🎯",
-    bgLight: "bg-pink-50 text-pink-600 border-pink-100",
-    badgeColor: "bg-pink-50 text-pink-700 border-pink-200",
-    shortDesc: "Fast-paced casual quiz engine featuring instant answer validation.",
-    fullDesc: "A mobile-first quiz application designed for rapid, engaging knowledge checks with dynamic score feedback and lightweight DOM rendering.",
-    highlights: [
-      "Instant answer verification and real-time score counters",
-      "Optimized touch interactions and animated feedback",
-      "Modular question decks ready for rapid expansion"
-    ],
-    tags: ["Interactive", "Gamification", "Edutainment", "JavaScript"]
-  },
-  {
-    id: "translator",
-    title: "Universal Translator",
-    rawUrl: "translateforme.app",
-    url: "https://translateforme.app",
-    category: "tools",
-    categoryLabel: "Utilities & Localization",
-    icon: "🌐",
-    bgLight: "bg-emerald-50 text-emerald-600 border-emerald-100",
-    badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    shortDesc: "Streamlined multi-language translation and localization dashboard.",
-    fullDesc: "A fast, distraction-free translation interface built to convert text across languages seamlessly, featuring convenient one-click copy and clean responsive UI.",
-    highlights: [
-      "Multi-language text translation interface",
-      "Instant copy-to-clipboard workflow",
-      "Fast edge processing with responsive typography"
-    ],
-    tags: ["Localization", "Utility", "Language API", "Cloudflare"]
-  },
-  {
-    id: "trivia-champ",
-    title: "Trivia Champ",
-    rawUrl: "pursuitoftrivia.app",
-    url: "http://pursuitoftrivia.app",
-    category: "games",
-    categoryLabel: "Interactive & Games",
-    icon: "🏆",
-    bgLight: "bg-purple-50 text-purple-600 border-purple-100",
-    badgeColor: "bg-purple-50 text-purple-700 border-purple-200",
-    shortDesc: "Multi-round competitive trivia challenge with real-time scoring.",
-    fullDesc: "An interactive trivia game featuring category progression, timed rounds, and running tally boards built for high replayability and engaging browser sessions.",
-    highlights: [
-      "Categorized round-based trivia mechanics",
-      "Running accuracy trackers and end-of-game breakdown",
-      "Engaging animations and responsive layouts across all screen sizes"
-    ],
-    tags: ["Trivia", "Browser Game", "Web Audio", "Interactive"]
-  }
-
+        tags: ["Meal Planner", "Cooking", "Lifestyle"]
+      }
     ];
 
     let currentCategory = 'all';
@@ -794,17 +649,15 @@
     let currentActiveProject = null;
 
     function updateCategoryCounts() {
-      const counts = { all: projects.length, tools: 0, productivity: 0, entertainment: 0, social: 0 };
+      const counts = { all: projects.length, prompts: 0, utilities: 0, arcade: 0 };
       projects.forEach(p => {
         if (counts[p.category] !== undefined) counts[p.category]++;
       });
 
       document.getElementById('count-all').innerText = counts.all;
-      document.getElementById('count-tools').innerText = counts.tools;
-      document.getElementById('count-productivity').innerText = counts.productivity;
-      document.getElementById('count-entertainment').innerText = counts.entertainment;
-      document.getElementById('count-social').innerText = counts.social;
-
+      document.getElementById('count-prompts').innerText = counts.prompts;
+      document.getElementById('count-utilities').innerText = counts.utilities;
+      document.getElementById('count-arcade').innerText = counts.arcade;
       document.getElementById('headerOnlineCount').innerText = `${counts.all} Apps Online`;
       document.getElementById('statTotalApps').innerText = counts.all;
     }
@@ -816,12 +669,11 @@
       const filtered = projects.filter(p => {
         const matchesCategory = currentCategory === 'all' || p.category === currentCategory;
         const q = searchQuery.toLowerCase().trim();
-        const matchesSearch = !q || 
+        const matchesSearch = !q ||
           p.title.toLowerCase().includes(q) ||
           p.rawUrl.toLowerCase().includes(q) ||
           p.shortDesc.toLowerCase().includes(q) ||
           p.tags.some(tag => tag.toLowerCase().includes(q));
-
         return matchesCategory && matchesSearch;
       });
 
@@ -834,52 +686,51 @@
       emptyState.classList.add('hidden');
 
       grid.innerHTML = filtered.map(p => `
-        <div class="group bg-white rounded-2xl border border-slate-200/90 p-5 shadow-subtle hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
+        <div class="group bg-parchment-50 rounded-2xl border border-brass-300/75 p-5 shadow-ornate hover:shadow-ornate-hover transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
           <div>
-            <div class="flex items-start justify-between gap-3 mb-3.5">
+            <div class="flex items-start justify-between gap-3 mb-4">
               <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl border ${p.bgLight}">
                 ${p.icon}
               </div>
-              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${p.badgeColor}">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border ${p.badgeColor}">
                 ${p.categoryLabel}
               </span>
             </div>
 
             <div class="mb-2.5">
-              <h3 class="text-base font-bold text-slate-900 group-hover:text-teal-600 transition-colors">
+              <h3 class="font-serif text-xl font-bold text-sage-900 group-hover:text-brass-700 transition-colors leading-snug">
                 ${p.title}
               </h3>
-              <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-xs text-slate-400 hover:text-teal-600 mt-0.5 transition-colors">
+              <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-[11px] text-brass-700 hover:text-sage-900 mt-0.5 transition-colors">
                 <span>${p.rawUrl}</span>
-                <svg class="w-3 h-3 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                <svg class="w-3 h-3 opacity-75" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
             </div>
 
-            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">
+            <p class="text-sage-700 text-xs sm:text-sm leading-relaxed mb-4">
               ${p.shortDesc}
             </p>
 
-            <div class="flex flex-wrap gap-1 mb-5">
-              ${p.tags.slice(0, 3).map(tag => `
-                <span class="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-600 text-[10px] font-medium rounded-md transition-colors">
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              ${p.tags.map(tag => `
+                <span class="px-2 py-0.5 bg-parchment-200/80 text-sage-800 border border-brass-200/60 text-[10px] font-medium rounded-md">
                   #${tag}
                 </span>
               `).join('')}
-              ${p.tags.length > 3 ? `<span class="px-1.5 py-0.5 text-slate-400 text-[10px]">+${p.tags.length - 3}</span>` : ''}
             </div>
           </div>
 
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-            <button onclick="openDrawer('${p.id}')" class="text-xs font-semibold text-slate-500 hover:text-slate-900 py-1.5 px-2 rounded-lg hover:bg-slate-50 transition-colors flex items-center gap-1">
+          <div class="pt-3 border-t border-brass-200/70 flex items-center justify-between gap-2">
+            <button onclick="openDrawer('${p.id}')" class="text-xs font-semibold text-sage-700 hover:text-brass-700 py-1.5 px-2 rounded-lg hover:bg-parchment-200/60 transition-colors flex items-center gap-1">
               <span>Details</span>
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </button>
 
             <div class="flex items-center gap-1.5">
-              <button onclick="copyLink('${p.url}', '${p.title}')" title="Copy URL" class="p-2 text-slate-400 hover:text-slate-700 bg-slate-50 hover:bg-slate-100 rounded-lg transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+              <button onclick="copyLink('${p.url}', '${p.title}')" title="Copy URL" class="p-2 text-brass-700 hover:text-sage-900 bg-parchment-200/70 hover:bg-parchment-300/70 rounded-lg transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
               </button>
-              <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white rounded-lg transition shadow-sm">
+              <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3.5 py-1.5 text-xs font-semibold bg-sage-800 hover:bg-sage-700 text-parchment-50 border border-brass-400/60 rounded-lg transition shadow-sm">
                 <span>Open</span>
                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
               </a>
@@ -892,9 +743,9 @@
     document.querySelectorAll('.filter-tab').forEach(button => {
       button.addEventListener('click', () => {
         document.querySelectorAll('.filter-tab').forEach(b => {
-          b.className = 'filter-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-slate-900 transition-all whitespace-nowrap';
+          b.className = 'filter-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-parchment-50 text-sage-700 border border-brass-200 hover:border-brass-400 hover:text-sage-900 transition-all whitespace-nowrap';
         });
-        button.className = 'filter-tab active px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-slate-900 text-white transition-all whitespace-nowrap shadow-sm';
+        button.className = 'filter-tab active px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-sage-800 text-parchment-50 border border-brass-400 transition-all whitespace-nowrap shadow-sm';
         currentCategory = button.getAttribute('data-category');
         renderProjects();
       });
@@ -927,13 +778,13 @@
 
       document.getElementById('drawerHighlights').innerHTML = proj.highlights.map(hl => `
         <li class="flex items-start gap-2">
-          <svg class="w-4 h-4 text-teal-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          <svg class="w-4 h-4 text-brass-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
           <span>${hl}</span>
         </li>
       `).join('');
 
       document.getElementById('drawerTags').innerHTML = proj.tags.map(t => `
-        <span class="px-2.5 py-1 text-xs font-mono font-medium rounded-md bg-slate-100 text-slate-700">
+        <span class="px-2.5 py-1 text-xs font-mono font-medium rounded-md bg-parchment-200 text-sage-800 border border-brass-200">
           #${t}
         </span>
       `).join('');
@@ -949,9 +800,7 @@
     }
 
     function copyCurrentProjectUrl() {
-      if (currentActiveProject) {
-        copyLink(currentActiveProject.url, currentActiveProject.title);
-      }
+      if (currentActiveProject) copyLink(currentActiveProject.url, currentActiveProject.title);
     }
 
     function copyLink(text, label) {
@@ -975,18 +824,20 @@
     let toastTimer;
     function showToast(message) {
       const toast = document.getElementById('toast');
-      const toastMessage = document.getElementById('toastMessage');
-      toastMessage.innerText = message;
-      
+      document.getElementById('toastMessage').innerText = message;
       toast.classList.remove('translate-y-20', 'opacity-0');
       toast.classList.add('translate-y-0', 'opacity-100');
-
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.remove('translate-y-0', 'opacity-100');
         toast.classList.add('translate-y-20', 'opacity-0');
       }, 2500);
     }
+
+    // Slide-out drawer toggle
+    const drawerWrap = document.getElementById('affiliateDrawer');
+    document.getElementById('drawerTab').addEventListener('click', () => drawerWrap.classList.toggle('collapsed'));
+    document.getElementById('dismissBtn').addEventListener('click', () => drawerWrap.classList.toggle('collapsed'));
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeDrawer();
@@ -997,198 +848,5 @@
       renderProjects();
     });
   </script>
-  <!-- Affiliate Slide-Out Tab -->
-
-  <style>
-    :root {
-      --drawer-width: 290px;
-      --bg-color: #ffffff;
-      --border-color: #e2e8f0;
-      --primary: #2563eb;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    /* Container fixed to the left edge */
-    .affiliate-drawer-wrap {
-      position: fixed;
-      top: 50%;
-      left: 0;
-      transform: translateY(-50%);
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      transition: var(--transition);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    /* Collapsed state moves drawer body off-screen */
-    .affiliate-drawer-wrap.collapsed {
-      transform: translateY(-50%) translateX(calc(-1 * var(--drawer-width)));
-    }
-
-    /* Drawer body */
-    .affiliate-drawer {
-      width: var(--drawer-width);
-      background: var(--bg-color);
-      border: 1px solid var(--border-color);
-      border-left: none;
-      border-radius: 0 12px 12px 0;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-      padding: 20px 18px;
-      box-sizing: border-box;
-    }
-
-    .drawer-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .drawer-title {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin: 0;
-    }
-
-    /* Top mini dismiss button inside drawer */
-    .dismiss-btn {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      font-size: 16px;
-      line-height: 1;
-      padding: 4px;
-      border-radius: 4px;
-    }
-
-    .dismiss-btn:hover {
-      color: var(--text-main);
-      background-color: #f1f5f9;
-    }
-
-    /* Link item cards */
-    .link-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .affiliate-link-card {
-      display: block;
-      padding: 12px;
-      background: #f8fafc;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      text-decoration: none;
-      color: inherit;
-      transition: all 0.2s ease;
-    }
-
-    .affiliate-link-card:hover {
-      border-color: var(--primary);
-      background: #eff6ff;
-      transform: translateY(-1px);
-    }
-
-    .affiliate-link-card strong {
-      display: block;
-      font-size: 13.5px;
-      color: var(--text-main);
-      margin-bottom: 3px;
-    }
-
-    .affiliate-link-card span {
-      display: block;
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.35;
-    }
-
-    /* Tab button attached to the right edge of the drawer */
-    .drawer-tab {
-      background: var(--bg-color);
-      border: 1px solid var(--border-color);
-      border-left: none;
-      border-radius: 0 8px 8px 0;
-      padding: 10px 7px;
-      cursor: pointer;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 4px 0 10px -2px rgba(0, 0, 0, 0.05);
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .drawer-tab:hover {
-      background: #f8fafc;
-      color: var(--text-main);
-    }
-
-    .drawer-tab svg {
-      transition: transform 0.3s ease;
-      width: 16px;
-      height: 16px;
-    }
-
-    /* Flip arrow when collapsed */
-    .collapsed .drawer-tab svg {
-      transform: rotate(180deg);
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Slide-Out Drawer Widget -->
-  <aside class="affiliate-drawer-wrap" id="affiliateDrawer" aria-label="Featured Tools">
-    <div class="affiliate-drawer">
-      <div class="drawer-header">
-        <p class="drawer-title">Recommended Tools</p>
-        <button class="dismiss-btn" id="dismissBtn" aria-label="Dismiss drawer" title="Dismiss">&times;</button>
-      </div>
-
-      <div class="link-list">
-        <a href="https://webtemplate.app" target="_blank" rel="noopener sponsored" class="affiliate-link-card">
-          <strong>WebSiteTemplates</strong>
-          <span>Inexpensive modern static web layouts.</span>
-        </a>
-
-        <a href="https://masterpromptengine.app" target="_blank" rel="noopener sponsored" class="affiliate-link-card">
-          <strong>MasterPromptEngine</strong>
-          <span>Craft, test, and optimize high-converting AI prompts. Free Tools.</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Outer toggle tab -->
-    <button class="drawer-tab" id="drawerTab" aria-label="Toggle drawer" title="Slide drawer">
-      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-      </svg>
-    </button>
-  </aside>
-
-  <script>
-    const drawerWrap = document.getElementById('affiliateDrawer');
-    const drawerTab = document.getElementById('drawerTab');
-    const dismissBtn = document.getElementById('dismissBtn');
-
-    function toggleDrawer() {
-      drawerWrap.classList.toggle('collapsed');
-    }
-
-    drawerTab.addEventListener('click', toggleDrawer);
-    dismissBtn.addEventListener('click', toggleDrawer);
-  </script>
-
-
-
 </body>
 </html>
