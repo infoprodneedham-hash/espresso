@@ -133,6 +133,10 @@
     .corner-bl { bottom: 10px; left: 10px; border-bottom: 2px solid; border-left: 2px solid; }
     .corner-br { bottom: 10px; right: 10px; border-bottom: 2px solid; border-right: 2px solid; }
 
+    /* Hide scrollbar on filter pill strip */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
     /* Slide-out Affiliate Drawer */
     :root {
       --drawer-width: 280px;
@@ -208,7 +212,7 @@
       <div class="flex items-center flex-wrap gap-2">
         <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sage-100 border border-sage-200 text-sage-800 text-xs font-semibold">
           <span class="w-2 h-2 rounded-full bg-sage-600 animate-pulse"></span>
-          <span id="headerOnlineCount">8 Apps Online</span>
+          <span id="headerOnlineCount">32 Apps Online</span>
         </div>
 
         <!-- Buy Me A Coffee (Preserved Stripe Checkout Integration) -->
@@ -248,7 +252,7 @@
             Crafted with code, calm & curiosity.
           </h1>
           <p class="mt-4 text-sage-700 text-sm sm:text-base leading-relaxed">
-            Welcome to the <strong>Solo Developer Directory</strong> — a curated index of AI prompt studios, practical everyday utilities, outdoor companions, and classic browser entertainment built to be shared freely.
+            Welcome to the <strong>Solo Developer Directory</strong> — a curated index of AI prompt studios, finance & business tools, developer utilities, outdoor companions, and classic browser entertainment built to be shared freely.
           </p>
 
           <div class="flex flex-wrap items-center gap-2 mt-5">
@@ -262,15 +266,15 @@
 
         <div class="grid grid-cols-2 gap-3 min-w-[225px]">
           <div class="bg-parchment-50/90 border border-brass-300/70 p-4 rounded-2xl text-center">
-            <div class="text-3xl font-serif font-bold text-sage-900" id="statTotalApps">8</div>
+            <div class="text-3xl font-serif font-bold text-sage-900" id="statTotalApps">32</div>
             <div class="text-[11px] font-semibold text-brass-700 uppercase tracking-wider mt-0.5">Curated Apps</div>
           </div>
           <div class="bg-parchment-50/90 border border-brass-300/70 p-4 rounded-2xl text-center">
-            <div class="text-3xl font-serif font-bold text-sage-700">100%</div>
-            <div class="text-[11px] font-semibold text-brass-700 uppercase tracking-wider mt-0.5">Free Access</div>
+            <div class="text-3xl font-serif font-bold text-sage-700">Free</div>
+            <div class="text-[11px] font-semibold text-brass-700 uppercase tracking-wider mt-0.5">Open Access</div>
           </div>
           <div class="bg-parchment-50/90 border border-brass-300/70 p-4 rounded-2xl text-center">
-            <div class="text-3xl font-serif font-bold text-sage-900" id="statTotalCategories">3</div>
+            <div class="text-3xl font-serif font-bold text-sage-900" id="statTotalCategories">5</div>
             <div class="text-[11px] font-semibold text-brass-700 uppercase tracking-wider mt-0.5">Collections</div>
           </div>
           <div class="bg-parchment-50/90 border border-brass-300/70 p-4 rounded-2xl text-center">
@@ -287,23 +291,29 @@
     </div>
 
     <!-- Filter & Search Controls -->
-    <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-6">
-      <div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0">
-        <button class="filter-tab active px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-sage-800 text-parchment-50 border border-brass-400 transition-all whitespace-nowrap shadow-sm" data-category="all">
+    <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-6">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 lg:pb-0">
+        <button class="filter-tab active px-4 py-2 text-xs font-semibold rounded-full bg-sage-800 text-parchment-50 border border-brass-400 transition-all whitespace-nowrap shadow-sm" data-category="all">
           All Apps (<span id="count-all">0</span>)
         </button>
-        <button class="filter-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-parchment-50 text-sage-700 border border-brass-200 hover:border-brass-400 hover:text-sage-900 transition-all whitespace-nowrap" data-category="prompts">
+        <button class="filter-tab px-4 py-2 text-xs font-semibold rounded-full bg-parchment-50 text-sage-700 border border-brass-200 hover:border-brass-400 hover:text-sage-900 transition-all whitespace-nowrap" data-category="prompts">
           Prompt Suite (<span id="count-prompts">0</span>)
         </button>
-        <button class="filter-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-parchment-50 text-sage-700 border border-brass-200 hover:border-brass-400 hover:text-sage-900 transition-all whitespace-nowrap" data-category="utilities">
+        <button class="filter-tab px-4 py-2 text-xs font-semibold rounded-full bg-parchment-50 text-sage-700 border border-brass-200 hover:border-brass-400 hover:text-sage-900 transition-all whitespace-nowrap" data-category="finance">
+          Finance & Business (<span id="count-finance">0</span>)
+        </button>
+        <button class="filter-tab px-4 py-2 text-xs font-semibold rounded-full bg-parchment-50 text-sage-700 border border-brass-200 hover:border-brass-400 hover:text-sage-900 transition-all whitespace-nowrap" data-category="dev">
+          Dev & Design (<span id="count-dev">0</span>)
+        </button>
+        <button class="filter-tab px-4 py-2 text-xs font-semibold rounded-full bg-parchment-50 text-sage-700 border border-brass-200 hover:border-brass-400 hover:text-sage-900 transition-all whitespace-nowrap" data-category="utilities">
           Utilities & Lifestyle (<span id="count-utilities">0</span>)
         </button>
-        <button class="filter-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-parchment-50 text-sage-700 border border-brass-200 hover:border-brass-400 hover:text-sage-900 transition-all whitespace-nowrap" data-category="arcade">
-          Arcade (<span id="count-arcade">0</span>)
+        <button class="filter-tab px-4 py-2 text-xs font-semibold rounded-full bg-parchment-50 text-sage-700 border border-brass-200 hover:border-brass-400 hover:text-sage-900 transition-all whitespace-nowrap" data-category="arcade">
+          Games & Arcade (<span id="count-arcade">0</span>)
         </button>
       </div>
 
-      <div class="relative w-full md:w-72">
+      <div class="relative w-full lg:w-64 shrink-0">
         <svg class="w-4 h-4 text-brass-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
         </svg>
@@ -422,11 +432,12 @@
 
   <script>
     const projects = [
+      // --- PROMPT SUITE (4) ---
       {
         id: "conceptpromptgen",
         title: "Concept Prompt Gen",
         rawUrl: "conceptpromptgen.app",
-        url: "https://conceptpromptgen.app",
+        url: "https://conceptpromptgen.app/",
         category: "prompts",
         categoryLabel: "Prompt Suite",
         icon: "🧠",
@@ -442,10 +453,10 @@
         tags: ["AI Tools", "Prompts", "Concepts"]
       },
       {
-        id: "architectpromptgen",
-        title: "Architect Prompt Gen",
-        rawUrl: "architectpromptgen.app",
-        url: "https://architectpromptgen.app",
+        id: "architectprompt",
+        title: "Architect Prompt",
+        rawUrl: "architectprompt.app",
+        url: "https://architectprompt.app/",
         category: "prompts",
         categoryLabel: "Prompt Suite",
         icon: "🏛️",
@@ -461,10 +472,10 @@
         tags: ["Architecture", "AI Prompts", "Design"]
       },
       {
-        id: "scenerypromptgen",
-        title: "Scenery Prompt Gen",
-        rawUrl: "scenerypromptgen.app",
-        url: "https://scenerypromptgen.app",
+        id: "sceneryprompt",
+        title: "Scenery Prompt",
+        rawUrl: "sceneryprompt.app",
+        url: "https://sceneryprompt.app/",
         category: "prompts",
         categoryLabel: "Prompt Suite",
         icon: "🌿",
@@ -483,7 +494,7 @@
         id: "characterpromptgen",
         title: "Character Prompt Gen",
         rawUrl: "characterpromptgen.app",
-        url: "https://characterpromptgen.app",
+        url: "https://characterpromptgen.app/",
         category: "prompts",
         categoryLabel: "Prompt Suite",
         icon: "🖋️",
@@ -498,11 +509,283 @@
         ],
         tags: ["Characters", "Creative Writing", "AI Prompts"]
       },
+
+      // --- FINANCE & BUSINESS (6) ---
+      {
+        id: "billsaver",
+        title: "Bill Saver",
+        rawUrl: "billsaver.app",
+        url: "https://billsaver.app/",
+        category: "finance",
+        categoryLabel: "Finance & Business",
+        icon: "🧾",
+        bgLight: "bg-sage-100 text-sage-700 border-sage-300/70",
+        badgeColor: "bg-sage-100 text-sage-800 border-sage-300/70",
+        shortDesc: "Track recurring bills, subscriptions, and household expenses to spot savings opportunities.",
+        fullDesc: "A straightforward browser-based bill and subscription tracker that helps you keep tabs on upcoming due dates and trim unnecessary recurring costs.",
+        highlights: [
+          "Simple overview of recurring bills and subscriptions",
+          "Quick due-date awareness for household planning",
+          "Private, instant in-browser utility"
+        ],
+        tags: ["Finance", "Bills", "Savings"]
+      },
+      {
+        id: "mybudgettrack",
+        title: "My Budget Track",
+        rawUrl: "mybudgettrack.app",
+        url: "https://mybudgettrack.app/",
+        category: "finance",
+        categoryLabel: "Finance & Business",
+        icon: "💰",
+        bgLight: "bg-parchment-200 text-brass-700 border-brass-300/80",
+        badgeColor: "bg-sage-100 text-sage-800 border-sage-300/70",
+        shortDesc: "Lightweight personal budgeting and cashflow tracker built for daily clarity.",
+        fullDesc: "Monitor income, spending categories, and upcoming expenses with a clean, distraction-free budgeting interface that runs right in your browser.",
+        highlights: [
+          "Clear breakdown of income and regular expenses",
+          "Fast local-first browser workflow",
+          "Clean layout for quick check-ins"
+        ],
+        tags: ["Budgeting", "Cashflow", "Finance"]
+      },
+      {
+        id: "projectpal",
+        title: "Project Pal",
+        rawUrl: "projectpal.app",
+        url: "https://projectpal.app/",
+        category: "finance",
+        categoryLabel: "Finance & Business",
+        icon: "📋",
+        bgLight: "bg-sage-100 text-sage-700 border-sage-300/70",
+        badgeColor: "bg-sage-100 text-sage-800 border-sage-300/70",
+        shortDesc: "Practical project planning and task organisation workspace for solo operators.",
+        fullDesc: "Keep projects, stages, and milestones neatly structured in one place without the bloat of heavy enterprise suites.",
+        highlights: [
+          "Organised project stages and task tracking",
+          "Fast browser-based planning interface",
+          "Designed for independent builders"
+        ],
+        tags: ["Projects", "Planning", "Productivity"]
+      },
+      {
+        id: "supportcontrolpanel",
+        title: "Support Control Panel",
+        rawUrl: "supportcontrolpanel.com",
+        url: "https://supportcontrolpanel.com/",
+        category: "finance",
+        categoryLabel: "Finance & Business",
+        icon: "🛟",
+        bgLight: "bg-parchment-200 text-brass-700 border-brass-300/80",
+        badgeColor: "bg-sage-100 text-sage-800 border-sage-300/70",
+        shortDesc: "Centralised support hub and control panel for managing web tools and inquiries.",
+        fullDesc: "A streamlined dashboard for organising user support requests, tracking tool status, and handling day-to-day operational admin.",
+        highlights: [
+          "Unified overview for support and inquiries",
+          "Clean status and resource organisation",
+          "Fast, responsive web dashboard"
+        ],
+        tags: ["Support", "Admin", "Dashboard"]
+      },
+      {
+        id: "soletraderadmin",
+        title: "Sole Trader Admin",
+        rawUrl: "soletraderadmin.app",
+        url: "https://soletraderadmin.app/",
+        category: "finance",
+        categoryLabel: "Finance & Business",
+        icon: "💼",
+        bgLight: "bg-sage-100 text-sage-700 border-sage-300/70",
+        badgeColor: "bg-sage-100 text-sage-800 border-sage-300/70",
+        shortDesc: "Everyday administration, invoicing, and record-keeping helper for sole traders.",
+        fullDesc: "Built specifically for independent contractors and sole traders who want straightforward tools for tracking work, expenses, and basic admin.",
+        highlights: [
+          "Tailored for independent sole traders",
+          "Simplified admin and record tracking",
+          "No-fuss, browser-ready workspace"
+        ],
+        tags: ["Sole Trader", "Business", "Admin"]
+      },
+      {
+        id: "socialcampaign",
+        title: "Social Campaign",
+        rawUrl: "socialcampaign.app",
+        url: "https://socialcampaign.app/",
+        category: "finance",
+        categoryLabel: "Finance & Business",
+        icon: "📣",
+        bgLight: "bg-parchment-200 text-brass-700 border-brass-300/80",
+        badgeColor: "bg-sage-100 text-sage-800 border-sage-300/70",
+        shortDesc: "Plan and organise social media campaigns, posts, and promotional calendars.",
+        fullDesc: "A clean campaign planner to map out upcoming social content, promotions, and key messaging across your channels.",
+        highlights: [
+          "Organised campaign and content planning",
+          "Quick overview of upcoming promotional posts",
+          "Lightweight browser utility for small teams"
+        ],
+        tags: ["Marketing", "Social", "Campaigns"]
+      },
+
+      // --- DEV & DESIGN (8) ---
+      {
+        id: "designproflow",
+        title: "Design Pro Flow",
+        rawUrl: "designproflow.app",
+        url: "https://designproflow.app/",
+        category: "dev",
+        categoryLabel: "Dev & Design",
+        icon: "🎨",
+        bgLight: "bg-parchment-200 text-brass-700 border-brass-300/80",
+        badgeColor: "bg-brass-100 text-brass-800 border-brass-300/70",
+        shortDesc: "Workflow companion for mapping web design projects from brief to launch.",
+        fullDesc: "Streamline your design process with structured steps, checklists, and visual planning tools built for modern web designers.",
+        highlights: [
+          "End-to-end design workflow structure",
+          "Clear visual steps for project handoffs",
+          "Fast, responsive browser interface"
+        ],
+        tags: ["Design", "Workflow", "UI/UX"]
+      },
+      {
+        id: "cmdgen",
+        title: "CMD Gen",
+        rawUrl: "cmdgen.app",
+        url: "https://cmdgen.app/",
+        category: "dev",
+        categoryLabel: "Dev & Design",
+        icon: "⌨️",
+        bgLight: "bg-sage-100 text-sage-700 border-sage-300/70",
+        badgeColor: "bg-brass-100 text-brass-800 border-brass-300/70",
+        shortDesc: "Quick terminal and command-line builder to generate ready-to-paste commands.",
+        fullDesc: "Save time looking up syntax by building common CLI commands visually and copying them directly into your terminal.",
+        highlights: [
+          "Interactive command-line generation",
+          "One-click copy for terminal workflows",
+          "Zero-install browser developer tool"
+        ],
+        tags: ["CLI", "Developer", "Terminal"]
+      },
+      {
+        id: "codeacademy",
+        title: "Code Academy",
+        rawUrl: "codeacademy.app",
+        url: "https://codeacademy.app/",
+        category: "dev",
+        categoryLabel: "Dev & Design",
+        icon: "💻",
+        bgLight: "bg-parchment-200 text-brass-700 border-brass-300/80",
+        badgeColor: "bg-brass-100 text-brass-800 border-brass-300/70",
+        shortDesc: "Hands-on coding reference and learning hub for web development fundamentals.",
+        fullDesc: "Explore approachable coding guides, examples, and practice exercises right inside your browser.",
+        highlights: [
+          "Beginner-friendly web dev concepts",
+          "Clean, distraction-free learning interface",
+          "Quick reference snippets"
+        ],
+        tags: ["Coding", "Learning", "Web Dev"]
+      },
+      {
+        id: "pythonpractice",
+        title: "Python Practice",
+        rawUrl: "pythonpractice.app",
+        url: "https://pythonpractice.app/",
+        category: "dev",
+        categoryLabel: "Dev & Design",
+        icon: "🐍",
+        bgLight: "bg-sage-100 text-sage-700 border-sage-300/70",
+        badgeColor: "bg-brass-100 text-brass-800 border-brass-300/70",
+        shortDesc: "Interactive exercises and drills to sharpen your Python programming skills.",
+        fullDesc: "Practice core Python syntax, logic, and problem-solving patterns through focused, bite-sized browser exercises.",
+        highlights: [
+          "Bite-sized Python coding drills",
+          "Great for quick daily practice",
+          "No local environment setup required"
+        ],
+        tags: ["Python", "Practice", "Coding"]
+      },
+      {
+        id: "webtemplategen",
+        title: "Web Template Gen",
+        rawUrl: "webtemplategen.app",
+        url: "https://webtemplategen.app/",
+        category: "dev",
+        categoryLabel: "Dev & Design",
+        icon: "📐",
+        bgLight: "bg-parchment-200 text-brass-700 border-brass-300/80",
+        badgeColor: "bg-brass-100 text-brass-800 border-brass-300/70",
+        shortDesc: "Generate clean, ready-to-use static website templates and starter layouts.",
+        fullDesc: "Quickly scaffold modern HTML/CSS page structures and starter layouts without starting from a blank file.",
+        highlights: [
+          "Instant static site starter generation",
+          "Clean, customisable layout templates",
+          "Fast browser-based workflow"
+        ],
+        tags: ["Templates", "HTML", "Generator"]
+      },
+      {
+        id: "webtemplate",
+        title: "Web Template",
+        rawUrl: "webtemplate.app",
+        url: "http://webtemplate.app/",
+        category: "dev",
+        categoryLabel: "Dev & Design",
+        icon: "🗂️",
+        bgLight: "bg-sage-100 text-sage-700 border-sage-300/70",
+        badgeColor: "bg-brass-100 text-brass-800 border-brass-300/70",
+        shortDesc: "Curated showcase of inexpensive, modern static web layouts.",
+        fullDesc: "Browse practical static website templates designed for small businesses, portfolios, and quick product launches.",
+        highlights: [
+          "Modern, lightweight static web designs",
+          "Responsive layouts for mobile and desktop",
+          "Built for fast deployment"
+        ],
+        tags: ["Web Design", "Templates", "Static Sites"]
+      },
+      {
+        id: "websitewizard",
+        title: "Website Wizard",
+        rawUrl: "websitewizard.app",
+        url: "https://websitewizard.app/",
+        category: "dev",
+        categoryLabel: "Dev & Design",
+        icon: "🪄",
+        bgLight: "bg-parchment-200 text-brass-700 border-brass-300/80",
+        badgeColor: "bg-brass-100 text-brass-800 border-brass-300/70",
+        shortDesc: "Guided website builder helper to plan and assemble clean web pages effortlessly.",
+        fullDesc: "Step through layout choices, structure, and essential page sections with an approachable wizard-style interface.",
+        highlights: [
+          "Step-by-step guided website planning",
+          "Clean output ready for customisation",
+          "Ideal for rapid prototyping"
+        ],
+        tags: ["Websites", "Builder", "Wizard"]
+      },
+      {
+        id: "readymywebsite",
+        title: "Ready My Website",
+        rawUrl: "readymywebsite.com",
+        url: "https://readymywebsite.com/",
+        category: "dev",
+        categoryLabel: "Dev & Design",
+        icon: "✅",
+        bgLight: "bg-sage-100 text-sage-700 border-sage-300/70",
+        badgeColor: "bg-brass-100 text-brass-800 border-brass-300/70",
+        shortDesc: "Pre-launch readiness tool and checklist for modern websites and AI discoverability.",
+        fullDesc: "Prepare your website for launch with practical checks covering SEO basics, structure, metadata, and readiness.",
+        highlights: [
+          "Clear pre-launch website checks",
+          "Focus on structure and search readiness",
+          "Fast, actionable browser interface"
+        ],
+        tags: ["SEO", "Launch", "Websites"]
+      },
+
+      // --- UTILITIES & LIFESTYLE (7) ---
       {
         id: "translator",
         title: "Universal Translator",
         rawUrl: "translateforme.app",
-        url: "https://translateforme.app",
+        url: "https://translateforme.app/",
         category: "utilities",
         categoryLabel: "Utilities & Lifestyle",
         icon: "🌐",
@@ -516,25 +799,6 @@
           "Responsive edge-powered typography"
         ],
         tags: ["Translation", "Utility", "Languages"]
-      },
-      {
-        id: "retrospacearcade",
-        title: "Retro Space Arcade",
-        rawUrl: "retrospacearcade.com",
-        url: "https://retrospacearcade.com",
-        category: "arcade",
-        categoryLabel: "Arcade",
-        icon: "👾",
-        bgLight: "bg-parchment-200 text-brass-700 border-brass-300/80",
-        badgeColor: "bg-parchment-200 text-sage-900 border-brass-400/70",
-        shortDesc: "Classic browser-based arcade shoot-em-up with retro pixel visuals and chiptune sound.",
-        fullDesc: "An homage to classic 80s arcade space shooters. Built with HTML5 Canvas, responsive keyboard and touch controls, and dynamic difficulty scaling.",
-        highlights: [
-          "Fluid 60 FPS HTML5 Canvas rendering",
-          "Chiptune sound design via Web Audio API",
-          "Mobile-friendly touch joypad controls"
-        ],
-        tags: ["Game", "HTML5 Canvas", "Retro"]
       },
       {
         id: "wanderersmate",
@@ -573,6 +837,217 @@
           "Mobile-ready kitchen view"
         ],
         tags: ["Meal Planner", "Cooking", "Lifestyle"]
+      },
+      {
+        id: "partylinegroup",
+        title: "Party Line Group",
+        rawUrl: "partylinegroup.app",
+        url: "https://partylinegroup.app/",
+        category: "utilities",
+        categoryLabel: "Utilities & Lifestyle",
+        icon: "💬",
+        bgLight: "bg-sage-100 text-sage-700 border-sage-300/70",
+        badgeColor: "bg-sage-100 text-sage-800 border-sage-300/70",
+        shortDesc: "Lightweight group communication and quick chat room hub for friends and teams.",
+        fullDesc: "Connect easily in shared browser rooms without heavy installs or complicated sign-ups.",
+        highlights: [
+          "Quick browser-based group messaging",
+          "Simple, approachable room layout",
+          "Works smoothly on desktop and mobile"
+        ],
+        tags: ["Chat", "Groups", "Social"]
+      },
+      {
+        id: "50yearmoviedb",
+        title: "50 Year Movie DB",
+        rawUrl: "50yearmoviedb.app",
+        url: "https://50yearmoviedb.app/",
+        category: "utilities",
+        categoryLabel: "Utilities & Lifestyle",
+        icon: "🎬",
+        bgLight: "bg-parchment-200 text-brass-700 border-brass-300/80",
+        badgeColor: "bg-sage-100 text-sage-800 border-sage-300/70",
+        shortDesc: "Curated cinema database spanning five decades of memorable films.",
+        fullDesc: "Browse, search, and rediscover movies across genres and eras in a clean, fast database interface.",
+        highlights: [
+          "Five decades of film listings",
+          "Quick filtering and discovery",
+          "Built for film buffs"
+        ],
+        tags: ["Movies", "Database", "Cinema"]
+      },
+      {
+        id: "p2pmocha",
+        title: "P2P Mocha",
+        rawUrl: "p2p-mocha.vercel.app",
+        url: "https://p2p-mocha.vercel.app/",
+        category: "utilities",
+        categoryLabel: "Utilities & Lifestyle",
+        icon: "🔗",
+        bgLight: "bg-sage-100 text-sage-700 border-sage-300/70",
+        badgeColor: "bg-sage-100 text-sage-800 border-sage-300/70",
+        shortDesc: "Direct peer-to-peer browser utility for fast, lightweight connections.",
+        fullDesc: "Experiment with direct browser-to-browser connections with minimal friction and clean status feedback.",
+        highlights: [
+          "Direct peer-to-peer browser workflow",
+          "Lightweight Vercel deployment",
+          "Simple connection interface"
+        ],
+        tags: ["P2P", "Web Utility", "Vercel"]
+      },
+      {
+        id: "webappstore",
+        title: "Web App Store",
+        rawUrl: "webappstore.app",
+        url: "https://www.webappstore.app/",
+        category: "utilities",
+        categoryLabel: "Utilities & Lifestyle",
+        icon: "🛍️",
+        bgLight: "bg-parchment-200 text-brass-700 border-brass-300/80",
+        badgeColor: "bg-sage-100 text-sage-800 border-sage-300/70",
+        shortDesc: "Storefront and catalogue showcasing affordable standalone web apps and utilities.",
+        fullDesc: "Browse a curated lineup of practical, lightweight web applications ready for everyday use.",
+        highlights: [
+          "Clean catalogue of web apps",
+          "Fast, mobile-friendly browsing",
+          "Instant access to app previews"
+        ],
+        tags: ["Store", "Web Apps", "Directory"]
+      },
+
+      // --- GAMES & ARCADE (7) ---
+      {
+        id: "retrospacearcade",
+        title: "Retro Space Arcade",
+        rawUrl: "retrospacearcade.com",
+        url: "https://retrospacearcade.com/",
+        category: "arcade",
+        categoryLabel: "Games & Arcade",
+        icon: "👾",
+        bgLight: "bg-parchment-200 text-brass-700 border-brass-300/80",
+        badgeColor: "bg-parchment-200 text-sage-900 border-brass-400/70",
+        shortDesc: "Classic browser-based arcade shoot-em-up with retro pixel visuals and chiptune sound.",
+        fullDesc: "An homage to classic 80s arcade space shooters. Built with HTML5 Canvas, responsive keyboard and touch controls, and dynamic difficulty scaling.",
+        highlights: [
+          "Fluid 60 FPS HTML5 Canvas rendering",
+          "Chiptune sound design via Web Audio API",
+          "Mobile-friendly touch joypad controls"
+        ],
+        tags: ["Game", "HTML5 Canvas", "Retro"]
+      },
+      {
+        id: "2playcheckers",
+        title: "2 Play Checkers",
+        rawUrl: "2playcheckers.app",
+        url: "https://2playcheckers.app/",
+        category: "arcade",
+        categoryLabel: "Games & Arcade",
+        icon: "♟️",
+        bgLight: "bg-sage-100 text-sage-700 border-sage-300/70",
+        badgeColor: "bg-parchment-200 text-sage-900 border-brass-400/70",
+        shortDesc: "Classic two-player checkers board game playable directly in the browser.",
+        fullDesc: "Enjoy quick head-to-head matches of classic checkers with a crisp, responsive board layout.",
+        highlights: [
+          "Smooth two-player turn handling",
+          "Clean, readable board design",
+          "Zero downloads required"
+        ],
+        tags: ["Board Game", "2-Player", "Classic"]
+      },
+      {
+        id: "gamerzone",
+        title: "Gamer Zone",
+        rawUrl: "gamerzone.app",
+        url: "https://gamerzone.app/",
+        category: "arcade",
+        categoryLabel: "Games & Arcade",
+        icon: "🎮",
+        bgLight: "bg-parchment-200 text-brass-700 border-brass-300/80",
+        badgeColor: "bg-parchment-200 text-sage-900 border-brass-400/70",
+        shortDesc: "Gaming hub bringing together browser games, stats, and quick-play links.",
+        fullDesc: "A central hangout for jumping into casual web games and keeping track of favourite titles.",
+        highlights: [
+          "One-stop browser gaming portal",
+          "Fast, responsive navigation",
+          "Curated casual game picks"
+        ],
+        tags: ["Gaming", "Portal", "Arcade"]
+      },
+      {
+        id: "quizfizz",
+        title: "Quiz Fizz",
+        rawUrl: "quizfizz.app",
+        url: "https://quizfizz.app/",
+        category: "arcade",
+        categoryLabel: "Games & Arcade",
+        icon: "⚡",
+        bgLight: "bg-sage-100 text-sage-700 border-sage-300/70",
+        badgeColor: "bg-parchment-200 text-sage-900 border-brass-400/70",
+        shortDesc: "Snappy, fast-paced quiz game for quick brain teasers and friendly competition.",
+        fullDesc: "Put your general knowledge to the test with lively, rapid-fire browser quizzes.",
+        highlights: [
+          "Quick, replayable quiz rounds",
+          "Instant feedback and scoring",
+          "Mobile-friendly tap controls"
+        ],
+        tags: ["Quiz", "Trivia", "Casual"]
+      },
+      {
+        id: "pursuitoftrivia",
+        title: "Pursuit of Trivia",
+        rawUrl: "pursuitoftrivia.app",
+        url: "https://pursuitoftrivia.app/",
+        category: "arcade",
+        categoryLabel: "Games & Arcade",
+        icon: "❓",
+        bgLight: "bg-parchment-200 text-brass-700 border-brass-300/80",
+        badgeColor: "bg-parchment-200 text-sage-900 border-brass-400/70",
+        shortDesc: "Classic trivia challenge across mixed topics and knowledge categories.",
+        fullDesc: "Test yourself across history, science, pop culture, and more in a clean browser trivia format.",
+        highlights: [
+          "Variety of general knowledge topics",
+          "Clean score tracking",
+          "Instant browser play"
+        ],
+        tags: ["Trivia", "Knowledge", "Game"]
+      },
+      {
+        id: "rollruddy",
+        title: "Roll Ruddy",
+        rawUrl: "roll-ruddy.vercel.app",
+        url: "https://roll-ruddy.vercel.app/",
+        category: "arcade",
+        categoryLabel: "Games & Arcade",
+        icon: "🎲",
+        bgLight: "bg-sage-100 text-sage-700 border-sage-300/70",
+        badgeColor: "bg-parchment-200 text-sage-900 border-brass-400/70",
+        shortDesc: "Lightweight browser dice and chance game built for quick sessions.",
+        fullDesc: "Roll the dice and enjoy a crisp, responsive web game right in your browser tab.",
+        highlights: [
+          "Fast, responsive dice animations",
+          "Simple pick-up-and-play rules",
+          "Hosted on Vercel"
+        ],
+        tags: ["Dice", "Casual", "Arcade"]
+      },
+      {
+        id: "pongrouge",
+        title: "Pong Rouge",
+        rawUrl: "pong-rouge.vercel.app",
+        url: "https://pong-rouge.vercel.app/",
+        category: "arcade",
+        categoryLabel: "Games & Arcade",
+        icon: "🏓",
+        bgLight: "bg-parchment-200 text-brass-700 border-brass-300/80",
+        badgeColor: "bg-parchment-200 text-sage-900 border-brass-400/70",
+        shortDesc: "Stylish modern spin on classic paddle-and-ball arcade Pong.",
+        fullDesc: "Sharpen your reflexes in this sleek, crimson-accented browser remake of an arcade icon.",
+        highlights: [
+          "Smooth arcade paddle physics",
+          "Instant keyboard or touch play",
+          "Lightweight, zero-install game"
+        ],
+        tags: ["Pong", "Retro", "Arcade"]
       }
 
       /* 
@@ -583,8 +1058,8 @@
         id: "new-app-id",
         title: "New App Name",
         rawUrl: "newapp.app",
-        url: "https://newapp.app",
-        category: "utilities", // "prompts" | "utilities" | "arcade"
+        url: "https://newapp.app/",
+        category: "utilities", // "prompts" | "finance" | "dev" | "utilities" | "arcade"
         categoryLabel: "Utilities & Lifestyle",
         icon: "✨",
         bgLight: "bg-sage-100 text-sage-700 border-sage-300/70",
@@ -606,13 +1081,15 @@
     let currentActiveProject = null;
 
     function updateCategoryCounts() {
-      const counts = { all: projects.length, prompts: 0, utilities: 0, arcade: 0 };
+      const counts = { all: projects.length, prompts: 0, finance: 0, dev: 0, utilities: 0, arcade: 0 };
       projects.forEach(p => {
         if (counts[p.category] !== undefined) counts[p.category]++;
       });
 
       document.getElementById('count-all').innerText = counts.all;
       document.getElementById('count-prompts').innerText = counts.prompts;
+      document.getElementById('count-finance').innerText = counts.finance;
+      document.getElementById('count-dev').innerText = counts.dev;
       document.getElementById('count-utilities').innerText = counts.utilities;
       document.getElementById('count-arcade').innerText = counts.arcade;
       document.getElementById('headerOnlineCount').innerText = `${counts.all} Apps Online`;
@@ -699,9 +1176,9 @@
     document.querySelectorAll('.filter-tab').forEach(button => {
       button.addEventListener('click', () => {
         document.querySelectorAll('.filter-tab').forEach(b => {
-          b.className = 'filter-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-parchment-50 text-sage-700 border border-brass-200 hover:border-brass-400 hover:text-sage-900 transition-all whitespace-nowrap';
+          b.className = 'filter-tab px-4 py-2 text-xs font-semibold rounded-full bg-parchment-50 text-sage-700 border border-brass-200 hover:border-brass-400 hover:text-sage-900 transition-all whitespace-nowrap';
         });
-        button.className = 'filter-tab active px-4 py-2 text-xs sm:text-sm font-semibold rounded-full bg-sage-800 text-parchment-50 border border-brass-400 transition-all whitespace-nowrap shadow-sm';
+        button.className = 'filter-tab active px-4 py-2 text-xs font-semibold rounded-full bg-sage-800 text-parchment-50 border border-brass-400 transition-all whitespace-nowrap shadow-sm';
         currentCategory = button.getAttribute('data-category');
         renderProjects();
       });
